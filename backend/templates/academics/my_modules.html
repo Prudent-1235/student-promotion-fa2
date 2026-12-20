@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load ui %}{% block title %}My modules{% endblock %}{% block heading %}My modules{% endblock %}
+{% block content %}
+<div class="card p-3">
+  {% include "includes/reg_summary.html" %}
+  {% include "includes/table_toolbar.html" with placeholder="Search module" %}
+  {% if t.page.object_list %}
+  <div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr>{% sort_th "code" "Module" %}<th>Programme</th>{% sort_th "semester" "Sem." %}{% sort_th "students" "Students" %}<th>Marks entered</th><th>Status</th><th></th></tr></thead>
+    <tbody>{% for m in t.page %}<tr>
+      <td>{{ m|modname }}</td><td>{{ m.programme }} L{{ m.level }}</td><td>{{ m.semester }}</td><td>{{ m.n }}</td>
+      <td>{{ m.done }} / {{ m.n }}</td><td>{{ m.marksheet.status|badge:m.marksheet.get_status_display }}</td>
+      <td class="text-end"><a class="btn btn-sm btn-primary" href="{% url 'academics:marks' m.pk %}">{% if m.marksheet.editable %}Enter marks{% else %}View marks{% endif %}</a></td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% include "includes/pagination.html" %}
+  {% else %}{% include "includes/empty.html" with icon="bi-journal" text="No modules are assigned to you yet. Your Head of Department assigns modules." %}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% load ui %}{% if t.page.paginator.num_pages > 1 %}
+<nav aria-label="Pages"><ul class="pagination pagination-sm justify-content-end mb-0">
+  {% if t.page.has_previous %}<li class="page-item"><a class="page-link" href="{% qs page=t.page.previous_page_number %}">Previous</a></li>{% endif %}
+  <li class="page-item disabled"><span class="page-link">Page {{ t.page.number }} of {{ t.page.paginator.num_pages }}</span></li>
+  {% if t.page.has_next %}<li class="page-item"><a class="page-link" href="{% qs page=t.page.next_page_number %}">Next</a></li>{% endif %}
+</ul></nav>{% endif %}

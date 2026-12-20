@@ -1,0 +1,263 @@
+{
+  "metadata_schema": "fa2-promotion-model/1",
+  "model_name": "student_promotion_recommender",
+  "model_version": "1.0.0",
+  "algorithm": "Random Forest",
+  "best_params": {
+    "max_depth": 3,
+    "min_samples_leaf": 1
+  },
+  "class_labels": [
+    "PROMOTED",
+    "REPEAT",
+    "REVIEW"
+  ],
+  "feature_schema": {
+    "input_columns": [
+      "programme",
+      "level",
+      "semester_1_avg",
+      "semester_2_avg",
+      "annual_avg",
+      "registered_modules",
+      "passed_modules",
+      "failed_modules",
+      "registered_credits",
+      "earned_credits",
+      "attendance",
+      "core_modules_failed",
+      "reassessment_modules",
+      "previous_repeats"
+    ],
+    "categorical": [
+      "programme"
+    ],
+    "numeric": [
+      "level",
+      "semester_1_avg",
+      "semester_2_avg",
+      "annual_avg",
+      "registered_modules",
+      "passed_modules",
+      "failed_modules",
+      "registered_credits",
+      "earned_credits",
+      "attendance",
+      "core_modules_failed",
+      "reassessment_modules",
+      "previous_repeats"
+    ],
+    "engineered": [
+      "pass_rate",
+      "fail_rate",
+      "credit_completion_rate",
+      "credit_shortfall",
+      "semester_change",
+      "reassessment_rate",
+      "has_core_failure"
+    ],
+    "allowed_programmes": [
+      "Civil Engineering",
+      "Electrical Engineering",
+      "Information Technology",
+      "Mechanical Engineering",
+      "Software Engineering"
+    ],
+    "allowed_levels": [
+      5,
+      6,
+      7
+    ]
+  },
+  "excluded_inputs": [
+    "student_id",
+    "student_name",
+    "age",
+    "gender",
+    "fees_balance_rwf",
+    "admission_date",
+    "decision_recorded_at",
+    "promotion_decision",
+    "source_system",
+    "ingestion_batch",
+    "notes"
+  ],
+  "training": {
+    "database": "student_promotion_lo2_lab",
+    "table": "student_year_clean",
+    "train_rows": 281,
+    "test_rows": 71,
+    "split": "StratifiedGroupKFold(5) by student_id, fold 0 held out",
+    "cv": "StratifiedGroupKFold(5) inside training set",
+    "random_state": 42,
+    "cv_f1_macro": 0.9461348552532719,
+    "feature_stats": {
+      "level": {
+        "min": 5.0,
+        "max": 7.0,
+        "mean": 6.032028469750889,
+        "std": 0.8165951606086309,
+        "p01": 5.0,
+        "p99": 7.0
+      },
+      "semester_1_avg": {
+        "min": 21.5,
+        "max": 94.0,
+        "mean": 62.77849462365592,
+        "std": 13.727597966400722,
+        "p01": 32.946,
+        "p99": 94.0
+      },
+      "semester_2_avg": {
+        "min": 29.0,
+        "max": 96.0,
+        "mean": 65.45364963503651,
+        "std": 13.830099540424143,
+        "p01": 32.549,
+        "p99": 95.34299999999998
+      },
+      "annual_avg": {
+        "min": 35.2,
+        "max": 90.2,
+        "mean": 64.08096085409252,
+        "std": 9.701835364022882,
+        "p01": 42.06,
+        "p99": 87.57999999999998
+      },
+      "registered_modules": {
+        "min": 10.0,
+        "max": 10.0,
+        "mean": 10.0,
+        "std": 0.0,
+        "p01": 10.0,
+        "p99": 10.0
+      },
+      "passed_modules": {
+        "min": 5.0,
+        "max": 10.0,
+        "mean": 9.124555160142348,
+        "std": 0.9721856256376619,
+        "p01": 6.0,
+        "p99": 10.0
+      },
+      "failed_modules": {
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 0.8754448398576512,
+        "std": 0.9721856256376619,
+        "p01": 0.0,
+        "p99": 4.0
+      },
+      "registered_credits": {
+        "min": 120.0,
+        "max": 120.0,
+        "mean": 120.0,
+        "std": 0.0,
+        "p01": 120.0,
+        "p99": 120.0
+      },
+      "earned_credits": {
+        "min": 60.0,
+        "max": 120.0,
+        "mean": 109.49466192170819,
+        "std": 11.666227507651943,
+        "p01": 72.0,
+        "p99": 120.0
+      },
+      "attendance": {
+        "min": 57.0,
+        "max": 98.9,
+        "mean": 78.03272058823529,
+        "std": 12.608112363400615,
+        "p01": 57.370999999999995,
+        "p99": 98.429
+      },
+      "core_modules_failed": {
+        "min": 0.0,
+        "max": 2.0,
+        "mean": 0.3807829181494662,
+        "std": 0.5801977118621078,
+        "p01": 0.0,
+        "p99": 2.0
+      },
+      "reassessment_modules": {
+        "min": 0.0,
+        "max": 2.0,
+        "mean": 0.4483985765124555,
+        "std": 0.5840186498961637,
+        "p01": 0.0,
+        "p99": 2.0
+      },
+      "previous_repeats": {
+        "min": 0.0,
+        "max": 2.0,
+        "mean": 0.625,
+        "std": 0.8068368255616729,
+        "p01": 0.0,
+        "p99": 2.0
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.971830985915493,
+    "balanced_accuracy": 0.8666666666666667,
+    "f1_macro": 0.9111111111111111,
+    "f1_weighted": 0.9685446009389671,
+    "n_test_rows": 71,
+    "per_class": {
+      "PROMOTED": {
+        "precision": 0.9672,
+        "recall": 1.0,
+        "f1": 0.9833,
+        "support": 59
+      },
+      "REPEAT": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "support": 5
+      },
+      "REVIEW": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "PROMOTED",
+        "REPEAT",
+        "REVIEW"
+      ],
+      "matrix": [
+        [
+          59,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ]
+    }
+  },
+  "evaluated_at": "2026-12-18T11:29:21+00:00",
+  "library_versions": {
+    "python": "3.11.18",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  },
+  "advisory_notice": "Advisory recommendation only. Scores are not calibrated probabilities. Registrar confirmation and Administrator approval are required before any decision.",
+  "artifact_file": "promotion_pipeline.joblib",
+  "artifact_sha256": "897c2c418094dd06ef430d227021168edf2f23ffe900f76ce99a35b9cc9055da"
+}

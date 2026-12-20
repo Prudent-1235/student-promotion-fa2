@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Batch {{ batch.pk }}{% endblock %}{% block heading %}Batch report #{{ batch.pk }} · {{ batch.scope }}{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card stat-card p-3"><div class="small text-muted">Students selected</div><div class="value">{{ batch.total }}</div></div></div>
+  <div class="col-md-4"><div class="card stat-card p-3"><div class="small text-muted">Predicted (conditions met)</div><div class="value text-success">{{ batch.scored }}</div></div></div>
+  <div class="col-md-4"><div class="card stat-card p-3"><div class="small text-muted">Skipped (conditions not met)</div><div class="value text-danger">{{ batch.skipped|length }}</div></div></div>
+</div>
+
+<div class="card p-3 mb-3">
+  <div class="d-flex align-items-center flex-wrap gap-2 mb-1"><h2 class="h6 mb-0">Predictions and decisions</h2>
+    <span class="small text-muted ms-auto">Run by {{ batch.created_by }} on {{ batch.created_at|date:"Y-m-d H:i" }}</span></div>
+  <p class="small text-muted">{% if is_registrar %}Check each recommendation, pick the final outcome, write your evidence and confirm. Open a row to see its inputs or to return it.{% elif is_admin %}Rows the Registrar confirmed can be approved here with a justification; approving publishes the outcome to the student.{% endif %}</p>
+  {% include "includes/table_toolbar.html" with placeholder="Search student" %}
+  {% if t.page.object_list %}
+  <div class="table-responsive"><table class="table table-sm table-hover align-middle batch-table">
+    <thead><tr>{% sort_th "student" "Student" %}{% sort_th "label" "Recommendation" %}{% sort_th "score" "Confidence" %}{% sort_th "status" "Status" %}<th>Decision</th><th class="text-end"></th></tr></thead>
+    <tbody>{% for p in t.page %}<tr>
+      <td><div class="fw-semibold">{{ p.student.reg_number }}</div><div class="small text-muted">{{ p.student.user.get_full_name }} · {{ p.student.programme }} L{{ p.student.level }}</div></td>
+      <td>{% if p.predicted_label %}{{ p.predicted_label|badge }}<div class="small text-muted">{{ p.review_action }}</div>{% else %}—{% endif %}</td>
+      <td>{{ p.top_score|confidence }}</td>
+      <td>{{ p.status|badge:p.get_status_display }}</td>
+      <td class="decision-cell">
+        {% if p.status == "PENDING" and is_registrar %}
+        <form method="post" action="{% url 'predictions:detail' p.pk %}" class="row-form">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select class="form-select form-select-sm" name="final_outcome" aria-label="Final outcome for {{ p.student.reg_number }}">
+            {% for v, l in labels %}<option value="{{ v }}"{% if v == p.predicted_label %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+          <input class="form-control form-control-sm" name="note" required placeholder="Evidence checked" aria-label="Evidence for {{ p.student.reg_number }}">
+          <button class="btn btn-sm btn-success" name="action" value="confirm"><i class="bi bi-check2"></i> Confirm</button>
+        </form>
+        {% elif p.status == "CONFIRMED" and is_admin %}
+        <form method="post" action="{% url 'predictions:detail' p.pk %}" class="row-form">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <span class="small">{{ p.final_outcome|badge }}</span>
+          <input class="form-control form-control-sm" name="note" required placeholder="Justification" aria-label="Justification for {{ p.student.reg_number }}">
+          <button class="btn btn-sm btn-success" name="action" value="approve" data-confirm="Approve and publish {{ p.final_outcome }} to {{ p.student.reg_number }}?" data-confirm-label="Approve and publish"><i class="bi bi-megaphone"></i> Approve</button>
+        </form>
+        {% elif p.final_outcome %}<span class="small">{{ p.final_outcome|badge }}{% if p.confirmed_by %} by {{ p.confirmed_by }}{% endif %}</span>
+        {% elif p.reason %}<span class="small text-muted">{{ p.reason }}</span>
+        {% else %}<span class="small text-muted">Waiting for the Registrar</span>{% endif %}
+      </td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'predictions:detail' p.pk %}">Open</a></td></tr>
+    {% endfor %}</tbody></table></div>
+  {% include "includes/pagination.html" %}
+  {% else %}{% include "includes/empty.html" with icon="bi-cpu" text="No student in this selection met the conditions for a prediction." %}{% endif %}
+</div>
+
+<div class="card p-3">
+  <h2 class="h6">Skipped: conditions not met <span class="badge rounded-pill text-bg-danger ms-1">{{ batch.skipped|length }}</span></h2>
+  <p class="small text-muted">No prediction was recorded for these students and nothing was estimated. Fix what is listed, then run the batch or a single prediction again.</p>
+  {% if batch.skipped %}
+  <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+    <thead><tr><th>Student</th><th>What is missing</th><th class="text-end"></th></tr></thead>
+    <tbody>{% for s in batch.skipped %}<tr>
+      <td><div class="fw-semibold">{{ s.reg_number }}</div><div class="small text-muted">{{ s.name }} · {{ s.programme }} L{{ s.level }}</div></td>
+      <td><ul class="small mb-0 ps-3">{% for r in s.reasons %}<li>{{ r }}</li>{% endfor %}</ul></td>
+      <td class="text-end">{% if is_registrar %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'academics:student_detail' s.student_id %}">Fix record</a>{% endif %}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}{% include "includes/empty.html" with icon="bi-check2-circle" text="Every selected student met the conditions." %}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Modules{% endblock %}{% block heading %}Department modules · {{ request.user.department }}{% endblock %}
+{% block content %}
+<div class="card p-3">
+  <div class="d-flex mb-2"><h2 class="h5 mb-0">Modules</h2>
+    <a class="btn btn-primary btn-sm ms-auto" href="{% url 'academics:module_create' %}"><i class="bi bi-plus-lg me-1"></i>New module</a></div>
+  {% include "includes/reg_summary.html" %}
+  {% include "includes/table_toolbar.html" with placeholder="Search code, title or lecturer" %}
+  {% if t.page.object_list %}
+  <div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr>{% sort_th "code" "Module" %}{% sort_th "credits" "Credits" %}{% sort_th "level" "Level" %}<th>Year</th>{% sort_th "semester" "Sem." %}<th>Lecturer</th>{% sort_th "students" "Students" %}<th>Marks</th><th></th></tr></thead>
+    <tbody>{% for m in t.page %}<tr>
+      <td>{{ m|modname }}{% if m.is_core %} <span class="badge text-bg-light border">core</span>{% endif %}</td><td>{{ m.credits }}</td><td>{{ m.level }}</td><td>{{ m.academic_year }}</td><td>{{ m.semester }}</td>
+      <td>{{ m.lecturer|default:"—" }}</td><td>{{ m.n }}</td><td>{{ m.marksheet.status|badge:m.marksheet.get_status_display }}</td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'academics:module_edit' m.pk %}">Edit</a>{% if show_demo_tools %} <a class="btn btn-sm btn-outline-danger" href="{% url 'academics:module_delete' m.pk %}" aria-label="Delete {{ m.code }}"><i class="bi bi-trash"></i></a>{% endif %}</td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% include "includes/pagination.html" %}
+  {% else %}{% include "includes/empty.html" with icon="bi-journal-plus" text="No modules yet. Create one and assign a lecturer." %}{% endif %}
+</div>
+{% endblock %}

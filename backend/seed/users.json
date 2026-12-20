@@ -1,0 +1,20 @@
+{
+  "academic_year": "2025/2026",
+  "departments": [
+    {
+      "code": "ICT",
+      "name": "Information and Communication Technology",
+      "programmes": [
+        { "code": "IT", "name": "Information Technology" },
+        { "code": "SE", "name": "Software Engineering" }
+      ]
+    }
+  ],
+  "users": [
+    { "username": "admin", "first_name": "Prudent", "last_name": "Espoir", "role": "ADMIN" },
+    { "username": "registrar", "first_name": "Kagabo", "last_name": "Leandre", "role": "REGISTRAR" },
+    { "username": "hod_ict", "first_name": "Patrick", "last_name": "HoD", "role": "HOD", "department": "ICT" },
+    { "username": "lecturer1", "first_name": "Umutoni", "last_name": "Lecturer", "role": "LECTURER", "department": "ICT" },
+    { "username": "lecturer2", "first_name": "mukasa", "last_name": "Lecturer", "role": "LECTURER", "department": "ICT" }
+  ]
+}

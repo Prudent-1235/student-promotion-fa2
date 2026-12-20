@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Students{% endblock %}{% block heading %}Student records{% endblock %}
+{% block content %}
+<div class="card p-3">
+  <div class="d-flex mb-2"><h2 class="h5 mb-0">Students</h2>
+    <a class="btn btn-primary btn-sm ms-auto" href="{% url 'academics:student_create' %}"><i class="bi bi-person-plus me-1"></i>New student</a></div>
+  <div class="d-flex flex-wrap gap-2 small mb-2">{% for value, label, n in reg_counts %}
+    <a class="badge rounded-pill text-decoration-none {% if value == 'COMPLETE' %}text-bg-success{% elif value == 'PARTIAL' %}text-bg-warning{% else %}text-bg-danger{% endif %}" href="?registration={{ value }}">{{ label }}: {{ n }}</a>{% endfor %}</div>
+  {% include "includes/table_toolbar.html" with placeholder="Search registration number or name" %}
+  {% if t.page.object_list %}
+  <div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr>{% sort_th "reg" "Reg. number" %}{% sort_th "name" "Name" %}{% sort_th "programme" "Programme" %}{% sort_th "level" "Level" %}<th>Year</th><th>Module registration</th><th>Latest prediction</th><th></th></tr></thead>
+    <tbody>{% for s in t.page %}<tr>
+      <td class="fw-semibold">{{ s.reg_number }}{% if s.is_synthetic %} <span class="badge text-bg-light border" title="Synthetic demonstration record">demo</span>{% endif %}</td>
+      <td>{{ s.user.get_full_name }}</td><td>{{ s.programme }}</td><td>{{ s.level }}</td><td>{{ s.academic_year }}</td>
+      <td class="text-nowrap">{% if s.reg.state == "COMPLETE" %}<span class="text-success" title="Registered for every compulsory module of {{ s.academic_year }}"><i class="bi bi-check-circle-fill"></i> Registered</span>
+        {% elif s.reg.state == "PARTIAL" %}<span class="text-warning-emphasis" title="Some compulsory modules are not registered yet"><i class="bi bi-hourglass-split"></i> Partly</span>
+        {% else %}<span class="text-danger"><i class="bi bi-x-circle"></i> Not registered</span>{% endif %}
+        <div class="small text-muted">{{ s.reg.comp }}/{{ s.reg.needed }} compulsory modules</div></td>
+      <td>{% if s.latest %}{{ s.latest.status|badge:s.latest.get_status_display }} {% if s.latest.predicted_label %}{{ s.latest.predicted_label|badge }}{% endif %}{% else %}<span class="text-muted small">none</span>{% endif %}</td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'academics:student_detail' s.pk %}">Open</a></td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% include "includes/pagination.html" %}
+  {% else %}{% include "includes/empty.html" with icon="bi-person-vcard" text="No student records match." %}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,211 @@
+{
+  "model_version": "1.0.0",
+  "generated_at": "2026-12-18T11:29:21+00:00",
+  "label_distribution_raw": {
+    "PROMOTED": 301,
+    "REVIEW": 33,
+    "REPEAT": 25,
+    "promoted": 1,
+    "Promote": 1,
+    "PASS": 1,
+    "review": 1,
+    "UNKNOWN": 1
+  },
+  "label_distribution_clean": {
+    "PROMOTED": 295,
+    "REVIEW": 33,
+    "REPEAT": 24
+  },
+  "rows": {
+    "raw": 364,
+    "clean": 352,
+    "quarantined_yearly": 9,
+    "quarantined_total": 70
+  },
+  "data_quality": {
+    "missing or malformed student_id": {
+      "raw": 4,
+      "clean": 0
+    },
+    "ids with whitespace/case problems": {
+      "raw": 2,
+      "clean": 0
+    },
+    "duplicate student-year keys (extra rows)": {
+      "raw": 5,
+      "clean": 0
+    },
+    "non-standard or invalid academic_year": {
+      "raw": 4,
+      "clean": 0
+    },
+    "programme not in approved dictionary": {
+      "raw": 5,
+      "clean": 0
+    },
+    "level not 5/6/7 digit": {
+      "raw": 3,
+      "clean": 0
+    },
+    "missing-like academic values": {
+      "raw": 20,
+      "clean": 25
+    },
+    "unparseable numeric text": {
+      "raw": 3,
+      "clean": 0
+    },
+    "formatted numbers (%, comma, e-notation)": {
+      "raw": 6,
+      "clean": 0
+    },
+    "averages/attendance outside 0-100": {
+      "raw": 5,
+      "clean": 0
+    },
+    "negative counts": {
+      "raw": 2,
+      "clean": 0
+    },
+    "registered != passed + failed": {
+      "raw": 1,
+      "clean": 0
+    },
+    "earned credits > registered credits": {
+      "raw": 1,
+      "clean": 0
+    },
+    "annual avg inconsistent with semesters (>1 pt)": {
+      "raw": 14,
+      "clean": 0
+    },
+    "label not exactly PROMOTED/REPEAT/REVIEW": {
+      "raw": 5,
+      "clean": 0
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "Baseline: most frequent",
+      "cv_accuracy": 0.8398496240601505,
+      "cv_recall_macro": 0.3333333333333333,
+      "cv_f1_macro": 0.3043180767452612,
+      "cv_f1_macro_std": 0.0002219140083217663,
+      "cv_balanced_accuracy": 0.3333333333333333,
+      "train_f1_macro": 0.30431968481778526,
+      "selected": false
+    },
+    {
+      "model": "Baseline: stratified random",
+      "cv_accuracy": 0.7294486215538847,
+      "cv_recall_macro": 0.32559101654846334,
+      "cv_f1_macro": 0.31184501919173646,
+      "cv_f1_macro_std": 0.03849053820463551,
+      "cv_balanced_accuracy": 0.32559101654846334,
+      "train_f1_macro": 0.33033705437960753,
+      "selected": false
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_accuracy": 0.9394736842105263,
+      "cv_recall_macro": 0.8345744680851064,
+      "cv_f1_macro": 0.8255544352361893,
+      "cv_f1_macro_std": 0.08492939177083353,
+      "cv_balanced_accuracy": 0.8345744680851064,
+      "train_f1_macro": 0.9075619135127424,
+      "selected": false
+    },
+    {
+      "model": "Random Forest",
+      "cv_accuracy": 0.9822055137844611,
+      "cv_recall_macro": 0.9296926713947989,
+      "cv_f1_macro": 0.9461348552532719,
+      "cv_f1_macro_std": 0.03908539019475863,
+      "cv_balanced_accuracy": 0.9296926713947989,
+      "train_f1_macro": 0.9634427964494392,
+      "selected": true
+    },
+    {
+      "model": "Extra Trees",
+      "cv_accuracy": 0.9822055137844611,
+      "cv_recall_macro": 0.9296926713947989,
+      "cv_f1_macro": 0.9461348552532719,
+      "cv_f1_macro_std": 0.03908539019475863,
+      "cv_balanced_accuracy": 0.9296926713947989,
+      "train_f1_macro": 0.9525535685459244,
+      "selected": false
+    },
+    {
+      "model": "HistGradientBoosting",
+      "cv_accuracy": 0.9429197994987468,
+      "cv_recall_macro": 0.7935224586288416,
+      "cv_f1_macro": 0.7935407987461719,
+      "cv_f1_macro_std": 0.0818269291879661,
+      "cv_balanced_accuracy": 0.7935224586288416,
+      "train_f1_macro": 0.9870116453853003,
+      "selected": false
+    },
+    {
+      "model": "SVM (RBF)",
+      "cv_accuracy": 0.9714912280701755,
+      "cv_recall_macro": 0.8982742316784871,
+      "cv_f1_macro": 0.9199407476247099,
+      "cv_f1_macro_std": 0.025348931435345057,
+      "cv_balanced_accuracy": 0.8982742316784871,
+      "train_f1_macro": 0.9812055624345482,
+      "selected": false
+    }
+  ],
+  "selected_model": "Random Forest",
+  "test_metrics": {
+    "accuracy": 0.971830985915493,
+    "balanced_accuracy": 0.8666666666666667,
+    "f1_macro": 0.9111111111111111,
+    "f1_weighted": 0.9685446009389671,
+    "n_test_rows": 71,
+    "per_class": {
+      "PROMOTED": {
+        "precision": 0.9672,
+        "recall": 1.0,
+        "f1": 0.9833,
+        "support": 59
+      },
+      "REPEAT": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "support": 5
+      },
+      "REVIEW": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "PROMOTED",
+        "REPEAT",
+        "REVIEW"
+      ],
+      "matrix": [
+        [
+          59,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ]
+    }
+  }
+}

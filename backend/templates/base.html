@@ -1,0 +1,87 @@
+{% load static ui %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Promotion{% endblock %} · Promotion System</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="preload" href="{% static 'vendor/inter/inter-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+{% block shell %}
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Main navigation"><div class="sidebar-inner">
+    <div class="brand"><div class="brand-mark"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="brand-text"><div class="brand-name">Promotion System</div><div class="brand-sub">Academic decisions, audited</div></div></div>
+    {% for section in nav_sections %}
+      <div class="section">{{ section.title }}</div>
+      <nav class="nav flex-column">
+        {% for link in section.links %}
+          <a class="nav-link {% if link.active %}active{% endif %}" href="{{ link.url }}" title="{{ link.label }}">
+            <i class="bi {{ link.icon }}"></i> <span class="label">{{ link.label }}</span></a>
+        {% endfor %}
+      </nav>
+    {% endfor %}
+    <div class="sidebar-user">
+      <div class="avatar">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper|default:request.user.username|first|upper }}</div>
+      <div class="who"><div class="name">{{ request.user.get_full_name|default:request.user.username }}</div><div class="role">{{ request.user.get_role_display }}</div></div>
+    </div>
+  </div></aside>
+  <div class="main">
+    <header class="topbar d-flex align-items-center gap-3">
+      <button class="icon-btn" type="button" data-toggle-sidebar aria-label="Toggle sidebar"><i class="bi bi-layout-sidebar-inset"></i></button>
+      <div class="min-w-0"><div class="page-title text-truncate">{% block heading %}{% endblock %}</div>
+        <div class="page-sub">{{ request.user.get_role_display }} workspace · {% now "l j F Y" %}</div></div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        {{ request.user.role|badge:request.user.get_role_display }}
+        <div class="dropdown">
+          <button class="user-chip" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+            <span class="avatar">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper|default:request.user.username|first|upper }}</span>
+            <span class="small fw-semibold text-dark d-none d-md-inline">{{ request.user.first_name|default:request.user.username }}</span>
+            <i class="bi bi-chevron-down small text-muted"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="px-3 pt-2 pb-2 small"><div class="fw-semibold text-dark">{{ request.user.get_full_name|default:request.user.username }}</div><div class="text-muted">{{ request.user.username }}</div></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'accounts:password_change' %}"><i class="bi bi-shield-lock me-2"></i>Change password</a></li>
+            <li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button></form></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main class="content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+{% endblock %}
+{% if first_password_form %}
+<div class="modal fade" id="firstPasswordModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="firstPasswordTitle" aria-modal="true" role="dialog">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content first-pass">
+    <form method="post" action="{% url 'accounts:first_password' %}" autocomplete="on">{% csrf_token %}
+      <input type="text" name="username" value="{{ request.user.username }}" autocomplete="username" hidden readonly>
+      <div class="modal-body p-4">
+        <div class="first-pass-icon"><i class="bi bi-shield-lock"></i></div>
+        <h2 class="h5 text-center mb-1" id="firstPasswordTitle">Choose your own password</h2>
+        <p class="small text-muted text-center mb-4">Welcome, {{ request.user.first_name|default:request.user.username }}. Your account still has the starting password. Set a new one to continue.</p>
+        <div class="mb-3"><label class="form-label" for="fp1">New password</label>
+          <div class="field has-toggle"><input class="form-control" type="password" id="fp1" name="new_password1" autocomplete="new-password" required minlength="10" autofocus>
+            <button type="button" class="toggle-pass" data-toggle-password="#fp1" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button></div>
+          <div class="form-text">At least 10 characters, not too common, not only numbers, and not the starting password.</div></div>
+        <div class="mb-4"><label class="form-label" for="fp2">Repeat the new password</label>
+          <input class="form-control" type="password" id="fp2" name="new_password2" autocomplete="new-password" required minlength="10"></div>
+        <button class="btn btn-primary w-100" type="submit">Save and continue</button>
+      </div>
+    </form>
+    <form method="post" action="{% url 'logout' %}" class="text-center pb-3">{% csrf_token %}<button class="btn btn-link btn-sm text-muted" type="submit">Sign out instead</button></form>
+  </div></div>
+</div>
+<script>document.addEventListener("DOMContentLoaded",()=>{const m=document.getElementById("firstPasswordModal");if(m){bootstrap.Modal.getOrCreateInstance(m).show();}});</script>
+{% endif %}
+<div id="django-messages" hidden>{% for m in messages %}<div data-level="{{ m.tags }}">{{ m }}</div>{% endfor %}</div>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/sweetalert2.all.min.js' %}"></script>
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

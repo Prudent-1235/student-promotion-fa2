@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Audit log{% endblock %}{% block heading %}Audit log{% endblock %}
+{% block content %}
+<div class="card p-3">
+  {% include "includes/table_toolbar.html" with placeholder="Search summary, user or object id" %}
+  {% if t.page.object_list %}
+  <div class="table-responsive"><table class="table table-sm table-hover align-middle">
+    <thead><tr>{% sort_th "time" "Time" %}{% sort_th "actor" "User" %}<th>Role</th>{% sort_th "action" "Action" %}<th>Summary</th><th>Object</th><th>IP</th></tr></thead>
+    <tbody>{% for a in t.page %}<tr>
+      <td class="small text-nowrap">{{ a.created_at|date:"Y-m-d H:i:s" }}</td><td>{{ a.actor.username|default:"—" }}</td>
+      <td>{% if a.actor_role %}{{ a.actor_role|badge }}{% endif %}</td><td><code>{{ a.action }}</code></td>
+      <td>{{ a.summary }}{% if a.details %}<details class="small text-muted"><summary>details</summary><pre class="mb-0 small">{{ a.details|pprint }}</pre></details>{% endif %}</td>
+      <td class="small">{{ a.object_type }} {{ a.object_id }}</td><td class="small text-muted">{{ a.ip_address|default:"" }}</td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% include "includes/pagination.html" %}
+  {% else %}{% include "includes/empty.html" with icon="bi-journal" text="No audit entries match." %}{% endif %}
+</div>
+{% endblock %}

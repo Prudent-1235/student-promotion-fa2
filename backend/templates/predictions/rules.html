@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Model rules{% endblock %}{% block heading %}Model rules: what a student needs before a prediction{% endblock %}
+{% block content %}
+<div class="rules-intro card p-3 mb-3 d-flex flex-row align-items-center gap-3">
+  <div class="rules-icon"><i class="bi bi-card-checklist"></i></div>
+  <div class="small">The model only scores a student-year when every rule below is met. If one is not met, the student is <strong>NOT_SCORED</strong> with the reason, and nothing is guessed or filled in.
+    {% if meta.algorithm %}These rules apply to <strong>{{ meta.algorithm }} v{{ meta.model_version }}</strong>, trained on {{ meta.training.train_rows }} student-years.{% endif %}</div>
+</div>
+
+<div class="card p-3 mb-3"><h2 class="h6 mb-2"><span class="rules-num">1</span>Conditions before scoring</h2>
+  <div class="table-responsive"><table class="table table-sm align-middle rules-table mb-0">
+    <thead><tr><th style="width:3rem">#</th><th>Rule</th><th>Requirement</th><th>Where it comes from</th><th>If not met</th></tr></thead>
+    <tbody>{% for name, req, where, fail in conditions %}<tr><td class="text-muted">{{ forloop.counter }}</td><td class="fw-semibold">{{ name }}</td><td>{{ req }}</td><td class="small text-muted">{{ where }}</td><td><span class="rules-fail">{{ fail }}</span></td></tr>{% endfor %}</tbody></table></div></div>
+
+<div class="card p-3 mb-3"><h2 class="h6 mb-1"><span class="rules-num">2</span>Inputs and allowed values</h2>
+  <p class="small text-muted mb-2">How each value is worked out from the live records, the values the app accepts, and the range seen in the training data.</p>
+  <div class="table-responsive"><table class="table table-sm align-middle rules-table mb-0">
+    <thead><tr><th>Input</th><th>How it is worked out</th><th>Allowed</th><th>Seen in training</th></tr></thead>
+    <tbody>{% for name, how, allowed, seen in inputs %}<tr><td class="fw-semibold">{{ name }}</td><td class="small">{{ how }}</td><td><span class="rules-allowed">{{ allowed }}</span></td><td class="small">{{ seen }}</td></tr>{% endfor %}</tbody></table></div></div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="h6 mb-2"><span class="rules-num">3</span>Confidence levels</h2>
+    <table class="table table-sm align-middle rules-table mb-2"><thead><tr><th>Level</th><th>Top score</th><th>What the Registrar does</th></tr></thead>
+      <tbody>{% for name, band, tone, action in confidence %}<tr><td><span class="badge text-bg-{{ tone }}">{{ name }}</span></td><td class="text-nowrap">{{ band }}</td><td class="small">{{ action }}</td></tr>{% endfor %}</tbody></table>
+    <p class="small text-muted mb-0">The score is how strongly the model leans to one outcome, not a guaranteed chance. Every outcome is confirmed by the Registrar and approved by the Administrator.</p></div></div>
+  <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="h6 mb-1"><span class="rules-num">4</span>Unusual values (warning only)</h2>
+    <p class="small text-muted mb-2">A value outside the usual training range (1st to 99th percentile) still gets a prediction, with a warning to check it carefully.</p>
+    <table class="table table-sm rules-table mb-0"><thead><tr><th>Input</th><th>Usual range in training</th></tr></thead>
+      <tbody>{% for name, rng in drift %}<tr><td>{{ name }}</td><td>{{ rng }}</td></tr>{% empty %}<tr><td colspan="2" class="text-muted">Shown once the model is loaded.</td></tr>{% endfor %}</tbody></table></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="h6 mb-2"><span class="rules-num">5</span>Features the model works out</h2>
+    <div class="d-flex flex-wrap gap-2">{% for f in engineered %}<span class="rules-chip">{{ f|field_label }}</span>{% endfor %}</div></div></div>
+  <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="h6 mb-2"><span class="rules-num">6</span>Never used by the model</h2>
+    <div class="d-flex flex-wrap gap-2">{% for f in excluded %}<span class="rules-chip rules-chip-off">{{ f|field_label }}</span>{% empty %}<span class="small text-muted">Shown once the model is loaded.</span>{% endfor %}</div>
+    <p class="small text-muted mt-2 mb-0">Names, IDs, age, gender, fees and dates are left out so the recommendation rests on academic results only.</p></div></div>
+</div>
+{% endblock %}

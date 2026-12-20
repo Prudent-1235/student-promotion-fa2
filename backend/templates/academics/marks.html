@@ -1,0 +1,73 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Marks {{ module.code }}{% endblock %}{% block heading %}Marks · {{ module.code }} ({{ module.title }}){% endblock %}
+{% block content %}
+<div class="card p-3 mb-3 d-flex flex-row flex-wrap gap-4 small">
+  <div><div class="text-muted">Status</div>{{ sheet.status|badge:sheet.get_status_display }}</div>
+  <div><div class="text-muted">Students</div>{{ rows|length }}</div><div><div class="text-muted">Pass mark</div>{{ pass_mark|floatformat:0 }}</div>
+  <div><div class="text-muted">Rule</div>Final = CAT (0–40) + SA (0–60)</div>
+</div>
+{% if sheet.status == "RETURNED" %}<div class="alert alert-warning"><i class="bi bi-arrow-return-left me-1"></i>Returned by your Head of Department: {{ sheet.return_reason }}</div>{% endif %}
+{% if not sheet.editable %}<div class="alert alert-info"><i class="bi bi-lock me-1"></i>These marks were {{ sheet.get_status_display|lower }} and are read-only{% if sheet.status == "SUBMITTED" %} until the Head of Department returns them{% endif %}.</div>{% endif %}
+<div class="card p-3">
+{% if rows %}
+<div class="marks-toolbar" data-marks-filter data-pass="{{ pass_mark }}">
+  <div class="input-group input-group-sm search-box"><span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input class="form-control" type="search" data-filter-text placeholder="Search registration number or name" aria-label="Search students"></div>
+  <select class="form-select form-select-sm" data-filter-status aria-label="Show students">
+    <option value="">All students</option><option value="missing">No marks yet</option><option value="partial">CAT or SA missing</option>
+    <option value="pass">Passing</option><option value="fail">Failing</option></select>
+  <span class="small text-muted ms-auto" data-filter-count></span>
+</div>
+<form method="post" novalidate>{% csrf_token %}
+  <div class="table-responsive"><table class="table table-sm align-middle marks-table">
+    <thead><tr><th>Reg. number</th><th>Student</th><th>CAT /40</th><th>SA /60</th><th>Final</th></tr></thead>
+    <tbody>{% for e in rows %}<tr data-mark-row data-search="{{ e.student.reg_number|lower }} {{ e.student.user.get_full_name|lower }}" data-cat-value="{{ e.result.cat|default_if_none:'' }}" data-sa-value="{{ e.result.sa|default_if_none:'' }}">
+      <td>{{ e.student.reg_number }}</td><td>{{ e.student.user.get_full_name }}</td>
+      {% if sheet.editable %}
+      <td><input class="form-control form-control-sm mark-input" data-cat name="cat_{{ e.id }}" inputmode="decimal" aria-label="CAT for {{ e.student.reg_number }}" value="{% if e.typed %}{{ e.typed.0 }}{% else %}{{ e.result.cat|default_if_none:'' }}{% endif %}"></td>
+      <td><input class="form-control form-control-sm mark-input" data-sa name="sa_{{ e.id }}" inputmode="decimal" aria-label="SA for {{ e.student.reg_number }}" value="{% if e.typed %}{{ e.typed.1 }}{% else %}{{ e.result.sa|default_if_none:'' }}{% endif %}"></td>
+      <td class="fw-semibold" data-final>{{ e.result.final|default:"—" }}</td>
+      {% else %}
+      <td>{{ e.result.cat|default:"—" }}</td><td>{{ e.result.sa|default:"—" }}</td><td class="fw-semibold">{{ e.result.final|default:"—" }}</td>
+      {% endif %}
+    </tr>{% endfor %}</tbody></table></div>
+  {% if sheet.editable %}<div class="d-flex gap-2">
+    <button class="btn btn-outline-primary" name="action" value="save" data-loading-text="Saving…"><i class="bi bi-save me-1"></i>Save draft</button>
+    <button class="btn btn-primary" name="action" value="submit" data-confirm="Submit {{ module.code }} marks to the Head of Department? You cannot edit them unless they are returned." data-confirm-label="Submit"><i class="bi bi-send me-1"></i>Save and submit to HoD</button>
+  </div>{% endif %}
+</form>
+{% else %}{% include "includes/empty.html" with icon="bi-people" text="No students have registered for this module yet." %}{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+// Filter the marks table in the browser. Hidden rows stay in the form, so saving never drops a mark.
+(function () {
+  const bar = document.querySelector("[data-marks-filter]");
+  if (!bar) return;
+  const pass = parseFloat(bar.dataset.pass || "50");
+  const text = bar.querySelector("[data-filter-text]"), status = bar.querySelector("[data-filter-status]");
+  const count = bar.querySelector("[data-filter-count]");
+  const rows = Array.from(document.querySelectorAll("[data-mark-row]"));
+  const num = v => (v === "" || v == null || isNaN(parseFloat(v))) ? null : parseFloat(v);
+  function state(row) {
+    const ci = row.querySelector("[data-cat]"), si = row.querySelector("[data-sa]");
+    const cat = num(ci ? ci.value.trim() : row.dataset.catValue), sa = num(si ? si.value.trim() : row.dataset.saValue);
+    if (cat === null && sa === null) return "missing";
+    if (cat === null || sa === null) return "partial";
+    return cat + sa >= pass ? "pass" : "fail";
+  }
+  function apply() {
+    const q = text.value.trim().toLowerCase(), s = status.value;
+    let shown = 0;
+    rows.forEach(r => {
+      const ok = (!q || r.dataset.search.includes(q)) && (!s || state(r) === s);
+      r.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = `${shown} of ${rows.length} students`;
+  }
+  text.addEventListener("input", apply); status.addEventListener("change", apply);
+  document.addEventListener("input", e => { if (e.target.closest("[data-mark-row]") && status.value) apply(); });
+  apply();
+})();
+</script>
+{% endblock %}

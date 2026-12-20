@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Users{% endblock %}{% block heading %}Users and roles{% endblock %}
+{% block content %}
+<div class="card p-3">
+  <div class="d-flex mb-2"><h2 class="h5 mb-0">Accounts</h2>
+    <a class="btn btn-primary btn-sm ms-auto" href="{% url 'accounts:user_create' %}"><i class="bi bi-person-plus me-1"></i>New staff account</a></div>
+  {% include "includes/table_toolbar.html" with placeholder="Search name, username or email" %}
+  {% if t.page.object_list %}
+  <div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr>{% sort_th "username" "Username" %}{% sort_th "name" "Name" %}{% sort_th "role" "Role" %}<th>Department</th><th>Status</th>{% sort_th "last" "Last sign-in" %}<th></th></tr></thead>
+    <tbody>{% for u in t.page %}<tr>
+      <td class="fw-semibold">{{ u.username }}</td><td>{{ u.get_full_name }}</td><td>{{ u.role|badge:u.get_role_display }}</td>
+      <td>{{ u.department|default:"—" }}</td>
+      <td>{% if u.is_active %}<span class="text-success"><i class="bi bi-check-circle"></i> Active</span>{% else %}<span class="text-muted"><i class="bi bi-slash-circle"></i> Deactivated</span>{% endif %}</td>
+      <td class="small text-muted">{{ u.last_login|default:"never" }}</td>
+      <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:user_edit' u.pk %}">Edit</a>
+        {% if u != request.user %}<form method="post" action="{% url 'accounts:user_toggle_active' u.pk %}" class="d-inline"
+          data-confirm="{% if u.is_active %}Deactivate {{ u.username }}? They will not be able to sign in, but their records stay.{% else %}Reactivate {{ u.username }} so they can sign in again?{% endif %}">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% if u.is_active %}<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-person-slash me-1"></i>Deactivate</button>
+          {% else %}<button class="btn btn-sm btn-outline-success" type="submit"><i class="bi bi-person-check me-1"></i>Activate</button>{% endif %}</form>{% endif %}</td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% include "includes/pagination.html" %}
+  {% else %}{% include "includes/empty.html" with icon="bi-people" text="No accounts match your search." %}{% endif %}
+</div>
+{% endblock %}

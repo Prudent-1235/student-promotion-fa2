@@ -1,0 +1,26 @@
+table,issue,rows_before,rows_after_in_clean,treatment
+student_year_raw,missing or malformed student_id,4,0,C2 repair with evidence / C3 quarantine
+student_year_raw,ids with whitespace/case problems,2,0,C2 trim and upper-case
+student_year_raw,duplicate student-year keys (extra rows),5,0,C9 exact duplicates removed / C10 conflict resolved by evidence
+student_year_raw,non-standard or invalid academic_year,4,0,C4 standardised / repaired with decision-date evidence
+student_year_raw,programme not in approved dictionary,5,0,C5 mapped
+student_year_raw,level not 5/6/7 digit,3,0,C5 mapped
+student_year_raw,missing-like academic values,20,25,C1 normalised; imputed inside training folds with flags
+student_year_raw,unparseable numeric text,3,0,C7 set missing + flagged
+student_year_raw,"formatted numbers (%, comma, e-notation)",6,0,C6 parsed
+student_year_raw,averages/attendance outside 0-100,5,0,C7 set missing + flagged
+student_year_raw,negative counts,2,0,C7 set missing + flagged
+student_year_raw,registered != passed + failed,1,0,C13 quarantined
+student_year_raw,earned credits > registered credits,1,0,C13 quarantined
+student_year_raw,annual avg inconsistent with semesters (>1 pt),14,0,C8 recomputed from semesters
+student_year_raw,label not exactly PROMOTED/REPEAT/REVIEW,5,0,C11 normalised / C12 quarantined
+module_result_raw,missing or malformed student_id,2,0,C2 repair with evidence / C3 quarantine
+module_result_raw,orphan rows (student not in yearly table),14,0,Module rows quarantined or repaired (see quarantine_records)
+module_result_raw,missing module_code,1,0,Module rows quarantined or repaired (see quarantine_records)
+module_result_raw,CAT outside 0-40,1,0,Module rows quarantined or repaired (see quarantine_records)
+module_result_raw,exam outside 0-60,1,0,Module rows quarantined or repaired (see quarantine_records)
+module_result_raw,final != CAT + exam (>0.5),17,0,Module rows quarantined or repaired (see quarantine_records)
+module_result_raw,invalid credits (not positive <= 60),3,0,Module rows quarantined or repaired (see quarantine_records)
+module_result_raw,invalid attempt_number,2,0,Module rows quarantined or repaired (see quarantine_records)
+module_result_raw,duplicate attempt keys (extra rows),3,0,Module rows quarantined or repaired (see quarantine_records)
+module_result_raw,result label not PASS/FAIL,3,0,Module rows quarantined or repaired (see quarantine_records)

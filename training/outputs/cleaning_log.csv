@@ -1,0 +1,54 @@
+rule,source_table,raw_id,column,value_before,value_after,note
+C2,student_year_raw,1,student_id, 26RP00001 ,26RP00001,trimmed/upper-cased
+C5,student_year_raw,1,programme, information technology ,Information Technology,mapped to approved programme dictionary
+C6,student_year_raw,1,attendance,92%,92.0,parsed percent_suffix
+C8,student_year_raw,3,annual_avg,,64.45,recomputed from valid semester averages
+C8,student_year_raw,5,annual_avg,?,52.1,recomputed from valid semester averages
+C6,student_year_raw,6,annual_avg,"88,5",88.5,parsed decimal_comma
+C6,student_year_raw,6,attendance,"75,0%",75.0,parsed percent_suffix+decimal_comma
+C8,student_year_raw,6,annual_avg,"88,5",55.75,recomputed from valid semester averages
+C7,student_year_raw,7,semester_1_avg,seventy,,"non_numeric_text: set missing, flagged"
+C7,student_year_raw,8,semester_2_avg,105,,"outside valid range [0, 100]: set missing, flagged"
+C7,student_year_raw,9,annual_avg,-12,,"outside valid range [0, 100]: set missing, flagged"
+C8,student_year_raw,9,annual_avg,-12,48.7,recomputed from valid semester averages
+C6,student_year_raw,10,attendance,145%,145.0,parsed percent_suffix
+C7,student_year_raw,10,attendance,145%,,"outside valid range [0, 100]: set missing, flagged"
+C7,student_year_raw,11,attendance,-4,,"outside valid range [0, 100]: set missing, flagged"
+C7,student_year_raw,12,registered_modules,0,,"outside valid range [1, 20]: set missing, flagged"
+C7,student_year_raw,13,failed_modules,-2,,"outside valid range [0, 20]: set missing, flagged"
+C7,student_year_raw,15,registered_credits,12O,,"letter_O_instead_of_zero: set missing, flagged"
+C5,student_year_raw,23,programme,IT,Information Technology,mapped to approved programme dictionary
+C5,student_year_raw,24,programme,Info Tech,Information Technology,mapped to approved programme dictionary
+C5,student_year_raw,25,programme,Infomation Technology,Information Technology,mapped to approved programme dictionary
+C5,student_year_raw,26,programme,CIVIL engineering,Civil Engineering,mapped to approved programme dictionary
+C5,student_year_raw,27,level,L6,6,standardised level
+C5,student_year_raw,28,level,Level 6,6,standardised level
+C5,student_year_raw,29,level,six,6,standardised level
+C11,student_year_raw,34,promotion_decision,promoted,PROMOTED,normalised label spelling/case
+C11,student_year_raw,35,promotion_decision,Promote,PROMOTED,normalised label spelling/case
+C11,student_year_raw,37,promotion_decision,review ,REVIEW,normalised label spelling/case
+C4,student_year_raw,39,academic_year,2025-26,2025/2026,standardised format
+C4,student_year_raw,40,academic_year,2025/26,2025/2026,standardised format
+C4,student_year_raw,41,academic_year,2026/2025,2025/2026,reversed year repaired; decision date inside corrected year
+C4,student_year_raw,42,academic_year,2025/2026 ,2025/2026,standardised format
+C8,student_year_raw,43,annual_avg,71.2,74.85,recomputed from valid semester averages
+C6,student_year_raw,44,semester_2_avg,62.50%,62.5,parsed percent_suffix
+C8,student_year_raw,44,annual_avg,68.7,67.65,recomputed from valid semester averages
+C6,student_year_raw,45,annual_avg,1e2,100.0,parsed scientific_notation
+C8,student_year_raw,45,annual_avg,1e2,62.8,recomputed from valid semester averages
+C7,student_year_raw,46,annual_avg,9999,,"outside valid range [0, 100]: set missing, flagged"
+C8,student_year_raw,46,annual_avg,9999,65.9,recomputed from valid semester averages
+C7,student_year_raw,47,previous_repeats,-1,,"outside valid range [0, 10]: set missing, flagged"
+C7,student_year_raw,49,reassessment_modules,twice,,"non_numeric_text: set missing, flagged"
+C2,student_year_raw,55,student_id,0026RP00055,26RP00055,leading zeros removed; repaired ID unused and has module rows
+C8,student_year_raw,63,annual_avg,95.0,69.85,recomputed from valid semester averages
+C8,student_year_raw,69,annual_avg,95.0,55.25,recomputed from valid semester averages
+C8,student_year_raw,85,annual_avg,95.0,68.3,recomputed from valid semester averages
+C8,student_year_raw,110,annual_avg,95.0,62.1,recomputed from valid semester averages
+C8,student_year_raw,186,annual_avg,95.0,78.1,recomputed from valid semester averages
+C8,student_year_raw,226,annual_avg,95.0,47.55,recomputed from valid semester averages
+C8,student_year_raw,362,annual_avg,99.9,80.3,recomputed from valid semester averages
+C2,student_year_raw,363,student_id, 26RP00097 ,26RP00097,trimmed/upper-cased
+C9,student_year_raw,361,*,duplicate,,exact duplicate of raw_id 75 removed
+C9,student_year_raw,363,*,duplicate,,exact duplicate of raw_id 97 removed
+C9,student_year_raw,364,*,duplicate,,exact duplicate of raw_id 151 removed

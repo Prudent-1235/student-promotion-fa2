@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% load static %}{% block title %}Sign in{% endblock %}
+{% block shell %}
+<div class="auth">
+  <section class="auth-aside" aria-hidden="true">
+    <div class="d-flex align-items-center gap-3"><div class="brand-mark"><i class="bi bi-mortarboard-fill"></i></div>
+      <div><div class="brand-name">Promotion System</div><div class="brand-sub" style="color:#a5b4fc">Student Automatic Promotion</div></div></div>
+    <div class="auth-hero">
+      <h2>Fair, checked promotion decisions for every student.</h2>
+      <p>Marks flow from lecturers to the HoD, a trained model recommends an outcome, and people confirm and publish it.</p>
+      <div class="feature"><div class="fi"><i class="bi bi-diagram-3"></i></div><div><b>Five roles, one workflow</b><span>Lecturer, HoD, Registrar, Administrator and Student each see only their part.</span></div></div>
+      <div class="feature"><div class="fi"><i class="bi bi-cpu"></i></div><div><b>Advisory machine learning</b><span>A verified model recommends; the Registrar confirms and the Administrator approves.</span></div></div>
+      <div class="feature"><div class="fi"><i class="bi bi-shield-check"></i></div><div><b>Secure and audited</b><span>Server-side permissions, hashed passwords and a full audit trail.</span></div></div>
+    </div>
+    <div class="auth-foot">Academic year {{ academic_year|default:"2025/2026" }}</div>
+  </section>
+
+  <main class="auth-main">
+    <div class="auth-form">
+      <div class="d-lg-none d-flex align-items-center gap-2 mb-4"><div class="brand-mark"><i class="bi bi-mortarboard-fill"></i></div><span class="fw-bold text-dark">Promotion System</span></div>
+      <h1 class="mb-1">Welcome back</h1>
+      <p class="text-muted mb-4">Sign in with the account your institution gave you.</p>
+
+      {% if form.errors %}
+      <div class="alert alert-danger d-flex gap-2 align-items-start py-2 small" role="alert"><i class="bi bi-exclamation-circle mt-1"></i>
+        <div>The username or password is not correct, or the account is inactive.</div></div>
+      {% endif %}
+
+      <form method="post" action="{% url 'login' %}" novalidate class="needs-validation" data-auth-form autocomplete="on">{% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="id_username">Username</label>
+          <div class="field">
+            <input type="text" name="username" id="id_username" class="form-control{% if form.errors %} is-invalid{% endif %}" placeholder="e.g. registrar1"
+                   autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus value="{{ form.username.value|default:'' }}">
+            <i class="bi bi-person lead-icon"></i>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><label class="form-label" for="id_password">Password</label>
+            <span class="form-text mt-0">Forgot it? Ask the Administrator to reset it.</span></div>
+          <div class="field has-toggle">
+            <input type="password" name="password" id="id_password" class="form-control{% if form.errors %} is-invalid{% endif %}" placeholder="Enter your password"
+                   autocomplete="current-password" required>
+            <i class="bi bi-lock lead-icon"></i>
+            <button type="button" class="toggle-pass" data-toggle-password="#id_password" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="caps-warning" data-caps-warning><i class="bi bi-capslock me-1"></i>Caps Lock is on.</div>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" name="remember" id="id_remember">
+          <label class="form-check-label" for="id_remember">Keep me signed in on this device</label>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary btn-auth w-100" type="submit" data-loading-text="Signing in…"><span>Sign in</span><i class="bi bi-arrow-right"></i></button>
+      </form>
+
+      <div class="auth-note mt-4"><i class="bi bi-info-circle"></i>
+        <div>Model results are recommendations only. Official outcomes are confirmed by the Registrar and approved by the Administrator.</div></div>
+    </div>
+  </main>
+</div>
+{% endblock %}

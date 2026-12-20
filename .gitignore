@@ -1,0 +1,16 @@
+# Secrets and local settings
+.env
+*.env.local
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Django
+backend/staticfiles/
+*.log

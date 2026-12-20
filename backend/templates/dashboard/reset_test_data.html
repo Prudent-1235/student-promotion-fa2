@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}Reset test data{% endblock %}{% block heading %}Reset test data{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:760px">
+  <h2 class="h5">Start the workflow again</h2>
+  <p class="text-muted small mb-3">For testing and rehearsing the demonstration. This page only exists while <code>SHOW_DEMO_TOOLS=true</code> is set in <code>.env</code>.</p>
+
+  <div class="alert alert-danger small"><strong>This cannot be undone.</strong> Resetting clears:</div>
+  <ul class="small">
+    <li>the CAT and SA marks of <strong>{{ impact.marks }}</strong> module result(s), for {{ impact.students_with_marks }} student(s)</li>
+    <li>the progress of <strong>{{ impact.sheets_moved }}</strong> mark sheet(s): every sheet goes back to Draft, so lecturers can enter marks again{% if impact.sheets_closed %} and the {{ impact.sheets_closed }} module(s) now closed to registration open again{% endif %}</li>
+    <li><strong>{{ impact.year_records }}</strong> Registrar year record(s) (attendance, previous repeats, reassessments)</li>
+    <li><strong>{{ impact.predictions }}</strong> prediction(s){% if impact.published %}, including {{ impact.published }} published decision(s) that students can see{% endif %}, with their {{ impact.decisions }} review(s) and {{ impact.batches }} batch(es)</li>
+  </ul>
+  <p class="small mb-1"><strong>Kept:</strong> {{ impact.modules }} module(s), all students and their accounts, staff accounts, departments, programmes and the audit log.</p>
+  <p class="small text-muted">The audit log records who reset, when, why and the counts above.</p>
+
+  <form method="post" novalidate class="mt-2">{% csrf_token %}
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="clear_registrations" name="clear_registrations" value="1">
+      <label class="form-check-label" for="clear_registrations">Also remove the <strong>{{ impact.registrations }}</strong> module registration(s) of {{ impact.students }} student(s), so every student registers again from the start</label>
+      <div class="form-text">Leave this unticked to keep students registered, with their marks emptied.</div>
+    </div>
+    <div class="mb-3"><label class="form-label" for="reason">Reason (kept in the audit log)</label>
+      <textarea class="form-control" id="reason" name="reason" rows="2" required minlength="10" placeholder="For example: rehearsal before the presentation"></textarea></div>
+    <div class="mb-3"><label class="form-label" for="confirm_word">Type <strong>{{ word }}</strong> to confirm</label>
+      <input class="form-control" id="confirm_word" name="confirm_word" autocomplete="off" required></div>
+    <button class="btn btn-danger" type="submit"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset test data</button>
+    <a class="btn btn-link" href="{% url 'dashboard:home' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

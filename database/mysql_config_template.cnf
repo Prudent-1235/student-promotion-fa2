@@ -1,0 +1,18 @@
+# MariaDB / MySQL configuration template for the Student Promotion project.
+# XAMPP: open the XAMPP Control Panel → MySQL → Config → my.ini, add the [mysqld] lines that are
+# missing, save and restart MySQL. Keep real passwords out of this file; the app reads them from .env.
+# Works with MariaDB 10.4+ (XAMPP) and MySQL 8+.
+
+[mysqld]
+# Strict mode makes the server reject invalid values instead of silently truncating them.
+sql_mode = STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+character-set-server = utf8mb4
+# utf8mb4_general_ci exists in both MariaDB and MySQL (utf8mb4_0900_ai_ci is MySQL-only).
+collation-server = utf8mb4_general_ci
+# InnoDB is required for foreign keys, CHECK constraints and transactions.
+default-storage-engine = InnoDB
+# Local development only: listen on this machine.
+bind-address = 127.0.0.1
+
+[client]
+default-character-set = utf8mb4

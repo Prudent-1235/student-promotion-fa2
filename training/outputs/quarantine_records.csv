@@ -1,0 +1,71 @@
+source_table,raw_id,student_id_raw,academic_year_raw,reason_codes,details
+student_year_raw,12,26RP00012,2025/2026,C13_MODULE_TOTALS,registered 0 != passed 8 + failed 0
+student_year_raw,13,26RP00013,2025/2026,C13_IMPOSSIBLE_COUNT,"negative module count [10.0, 12.0, -2.0]"
+student_year_raw,14,26RP00014,2025/2026,C13_CREDIT_TOTALS,earned credits > registered credits
+student_year_raw,36,26RP00036,2025/2026,C12_NO_VALID_LABEL,label 'PASS' is missing or not an allowed promotion label
+student_year_raw,38,26RP00038,2025/2026,C12_NO_VALID_LABEL,label 'UNKNOWN' is missing or not an allowed promotion label
+student_year_raw,52,,2025/2026,C3_MISSING_ID,student_id missing
+student_year_raw,53,,2025/2026,C3_MISSING_ID,student_id missing
+student_year_raw,54,26RPABC03,2025/2026,C3_MALFORMED_ID,student_id '26RPABC03' does not match NNRPNNNNN
+student_year_raw,362,26RP00086,2025/2026,C10_CONFLICTING_DUPLICATE,conflicts with raw_id 86; its annual average 99.9 disagrees with its semester averages
+module_result_raw,1,26RP00001,2025/2026,M_CAT_INVALID,CAT 'nan' missing or outside 0-40
+module_result_raw,2,26RP00001,2025/2026,M_EXAM_INVALID,exam '' missing or outside 0-60
+module_result_raw,4,26RP00002,2025/2026,M_CAT_INVALID,CAT '45' missing or outside 0-40
+module_result_raw,5,26RP00002,2025/2026,M_EXAM_INVALID,exam '65' missing or outside 0-60
+module_result_raw,6,26RP00002,2025/2026,M_FINAL_MISMATCH,final -5 != CAT + exam 69.3
+module_result_raw,7,26RP00003,2025/2026,M_FINAL_MISMATCH,final 102 != CAT + exam 75.9
+module_result_raw,8,26RP00003,2025/2026,M_FINAL_MISMATCH,"final 65,5 != CAT + exam 62.5"
+module_result_raw,9,26RP00003,2025/2026,M_CAT_INVALID,CAT '30/40' missing or outside 0-40
+module_result_raw,12,26RP00004,2025/2026,M_RESULT_CONFLICT,result FAIL conflicts with final 60.5 (pass mark 50 in this dataset)
+module_result_raw,15,26RP00005,2025/2026,M_CREDITS_INVALID,credits 'twelve' invalid
+module_result_raw,16,26RP00006,2025/2026,M_CREDITS_INVALID,credits '-12' invalid
+module_result_raw,17,26RP00006,2025/2026,M_CREDITS_INVALID,credits '999' invalid
+module_result_raw,20,UNKNOWN-ID,2025/2026,M_BAD_ID,missing or malformed student_id
+module_result_raw,21,,2025/2026,M_BAD_ID,missing or malformed student_id
+module_result_raw,22,26RP00008,2025/2026,M_ATTEMPT_INVALID,attempt 'first' invalid
+module_result_raw,23,26RP00008,2025/2026,M_ATTEMPT_INVALID,attempt '0' invalid
+module_result_raw,24,26RP00008,2025/2026,M_FINAL_MISMATCH,final 99 != CAT + exam 39.5
+module_result_raw,25,26RP00009,2025/2026,M_FINAL_MISMATCH,final 20 != CAT + exam 73.2
+module_result_raw,26,26RP00009,2025/2026,M_EXAM_INVALID,exam 'absent' missing or outside 0-60
+module_result_raw,27,26RP00009,2025/2026,M_FINAL_MISMATCH,final 41.7 != CAT + exam 50.4
+module_result_raw,28,26RP00010,2025/2026,M_MISSING_CODE,module_code missing
+module_result_raw,34,26RP00012,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,35,26RP00012,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,36,26RP00012,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,37,26RP00013,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,38,26RP00013,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,39,26RP00013,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,40,26RP00014,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,41,26RP00014,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,42,26RP00014,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,71,26RP00024,2025/2026,M_FINAL_MISMATCH,final 92 != CAT + exam 27.2
+module_result_raw,74,26RP00025,2025/2026,M_FINAL_MISMATCH,final 92 != CAT + exam 62.3
+module_result_raw,91,26RP00031,2025/2026,M_EXAM_INVALID,exam 'nan' missing or outside 0-60
+module_result_raw,96,26RP00032,2025/2026,M_FINAL_MISMATCH,final 92 != CAT + exam 49.6
+module_result_raw,106,26RP00036,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,107,26RP00036,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,108,26RP00036,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,112,26RP00038,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,113,26RP00038,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,114,26RP00038,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,121,26RP00041,2025/2026,M_FINAL_MISMATCH,final 92 != CAT + exam 64.3
+module_result_raw,154,26RP00052,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,155,26RP00052,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,156,26RP00052,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,157,26RP00053,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,158,26RP00053,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,159,26RP00053,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,160,26RP00054,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,161,26RP00054,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,162,26RP00054,2025/2026,M_ORPHAN_OR_QUARANTINED_STUDENT,student not in clean yearly table
+module_result_raw,202,26RP00068,2025/2026,M_FINAL_MISMATCH,final 92 != CAT + exam 53.1
+module_result_raw,213,26RP00071,2025/2026,M_EXAM_INVALID,exam 'nan' missing or outside 0-60
+module_result_raw,291,26RP00097,2025/2026,M_FINAL_MISMATCH,final 92 != CAT + exam 43.4
+module_result_raw,403,26RP00135,2025/2026,M_FINAL_MISMATCH,final 92 != CAT + exam 47.8
+module_result_raw,421,26RP00141,2025/2026,M_EXAM_INVALID,exam 'nan' missing or outside 0-60
+module_result_raw,591,26RP00197,2025/2026,M_EXAM_INVALID,exam 'nan' missing or outside 0-60
+module_result_raw,651,26RP00217,2025/2026,M_FINAL_MISMATCH,final 92 != CAT + exam 57.2
+module_result_raw,801,26RP00267,2024/2025,M_EXAM_INVALID,exam 'nan' missing or outside 0-60
+module_result_raw,1081,26RP00030,2025/2026,M_DUPLICATE_ATTEMPT,duplicate attempt key
+module_result_raw,1082,26RP00031,2025/2026,M_FINAL_MISMATCH,final 7 != CAT + exam 76.3
+module_result_raw,1083,26RP00102,2025/2026,M_DUPLICATE_ATTEMPT,duplicate attempt key

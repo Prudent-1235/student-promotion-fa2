@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Dashboard{% endblock %}{% block heading %}Lecturer dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  {% url 'academics:my_modules' as mm %}
+  {% include "dashboard/_stat.html" with label="Assigned modules" value=modules|length icon="bi-journal-bookmark" href=mm %}
+  {% include "dashboard/_stat.html" with label="Students" value=n_students icon="bi-people" sub=sub_students %}
+  {% include "dashboard/_stat.html" with label="Module marks entered" value=n_done icon="bi-check2-square" sub=sub_done %}
+  {% include "dashboard/_stat.html" with label="Returned to you" value=n_returned icon="bi-arrow-return-left" href=mm tone="text-warning" %}
+</div>
+<div class="card p-3"><h2 class="h6">My modules</h2>
+  {% if modules %}<div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Module</th><th>Progress</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for m in modules %}<tr><td>{{ m|modname }}</td>
+    <td style="min-width:180px">{% widthratio m.done m.n|default:1 100 as pc %}<div class="progress" role="progressbar" aria-label="marks entered" aria-valuenow="{{ pc }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: {{ pc }}%">{{ m.done }}/{{ m.n }}</div></div></td>
+    <td>{{ m.marksheet.status|badge:m.marksheet.get_status_display }}</td><td class="text-end"><a class="btn btn-sm btn-primary" href="{% url 'academics:marks' m.pk %}">Open</a></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}{% include "includes/empty.html" with text="No modules are assigned to you yet." %}{% endif %}
+</div>
+{% endblock %}

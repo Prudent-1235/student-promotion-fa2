@@ -1,0 +1,148 @@
+Found 74 test(s).
+Creating test database for alias 'default' ('test_student_promotion_deployment')...
+Operations to perform:
+  Synchronize unmigrated apps: humanize, messages, staticfiles
+  Apply all migrations: academics, accounts, auth, contenttypes, predictions, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying academics.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying academics.0002_initial... OK
+  Applying predictions.0001_initial... OK
+  Applying predictions.0002_batch_skipped_students... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_admin_cannot_deactivate_themself_and_others_cannot_deactivate (dashboard.tests.AccountFormTests.test_admin_cannot_deactivate_themself_and_others_cannot_deactivate) ... ok
+test_deactivate_and_reactivate_from_the_users_list (dashboard.tests.AccountFormTests.test_deactivate_and_reactivate_from_the_users_list) ... ok
+test_lecturer_dashboard_counts_each_student_once (dashboard.tests.AccountFormTests.test_lecturer_dashboard_counts_each_student_once) ... ok
+test_registrar_student_list_shows_who_registered (dashboard.tests.AccountFormTests.test_registrar_student_list_shows_who_registered) ... ok
+test_student_is_not_in_the_administrators_role_list (dashboard.tests.AccountFormTests.test_student_is_not_in_the_administrators_role_list) ... ok
+test_typed_username_is_ignored (dashboard.tests.AccountFormTests.test_typed_username_is_ignored) ... ok
+test_username_is_the_last_name_with_a_number_when_taken (dashboard.tests.AccountFormTests.test_username_is_the_last_name_with_a_number_when_taken) ... ok
+test_admin_creates_staff_without_typing_a_password (dashboard.tests.AccountStartTests.test_admin_creates_staff_without_typing_a_password) ... ok
+test_admin_reset_gives_the_starting_password (dashboard.tests.AccountStartTests.test_admin_reset_gives_the_starting_password) ... ok
+test_first_sign_in_popup_blocks_until_a_new_password_is_set (dashboard.tests.AccountStartTests.test_first_sign_in_popup_blocks_until_a_new_password_is_set) ... ok
+test_keep_me_signed_in (dashboard.tests.AccountStartTests.test_keep_me_signed_in) ... ok
+test_registrar_creates_student_without_typing_a_password (dashboard.tests.AccountStartTests.test_registrar_creates_student_without_typing_a_password) ... ok
+test_login_and_workflow_actions_are_audited (dashboard.tests.AuditTests.test_login_and_workflow_actions_are_audited) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_admin_cannot_approve_own_prediction_before_registrar_confirms (dashboard.tests.BriefAcceptanceTests.test_admin_cannot_approve_own_prediction_before_registrar_confirms) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_forwarded_marks_screen_shows_cat_exam_and_final (dashboard.tests.BriefAcceptanceTests.test_forwarded_marks_screen_shows_cat_exam_and_final) ... ok
+test_hod_cannot_forward_another_departments_marks (dashboard.tests.BriefAcceptanceTests.test_hod_cannot_forward_another_departments_marks) ... ok
+test_hod_cannot_forward_draft_marks (dashboard.tests.BriefAcceptanceTests.test_hod_cannot_forward_draft_marks) ... ok
+test_prediction_rejected_while_a_mark_is_draft (dashboard.tests.BriefAcceptanceTests.test_prediction_rejected_while_a_mark_is_draft) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_returned_marks_reopen_and_invalidate_unapproved_prediction (dashboard.tests.BriefAcceptanceTests.test_returned_marks_reopen_and_invalidate_unapproved_prediction) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_student_sees_no_other_students_data (dashboard.tests.BriefAcceptanceTests.test_student_sees_no_other_students_data) ... ok
+test_operational_database_is_separate_mysql_schema (dashboard.tests.DatabaseSeparationTests.test_operational_database_is_separate_mysql_schema) ... ok
+test_passwords_are_hashed (dashboard.tests.DatabaseSeparationTests.test_passwords_are_hashed) ... ok
+test_reset_can_also_remove_registrations (dashboard.tests.DemoToolsTests.test_reset_can_also_remove_registrations) ... ok
+test_reset_reopens_modules_and_keeps_registrations (dashboard.tests.DemoToolsTests.test_reset_reopens_modules_and_keeps_registrations) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_tools_are_hidden_and_unreachable_when_off (dashboard.tests.DemoToolsTests.test_tools_are_hidden_and_unreachable_when_off) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_tools_show_when_on_and_reset_is_admin_only (dashboard.tests.DemoToolsTests.test_tools_show_when_on_and_reset_is_admin_only) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_filters_list_each_value_once (dashboard.tests.DisplayTests.test_filters_list_each_value_once) ... ok
+test_lecturer_marks_page_has_filters (dashboard.tests.DisplayTests.test_lecturer_marks_page_has_filters) ... ok
+test_modules_show_code_and_title (dashboard.tests.DisplayTests.test_modules_show_code_and_title) ... ok
+test_every_page_for_every_role_is_well_formed (dashboard.tests.LayoutTests.test_every_page_for_every_role_is_well_formed) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_end_to_end_publish_and_student_privacy (dashboard.tests.LecturerAndHodWorkflowTests.test_end_to_end_publish_and_student_privacy) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_hod_cannot_assign_lecturer_from_another_department (dashboard.tests.LecturerAndHodWorkflowTests.test_hod_cannot_assign_lecturer_from_another_department) ... ok
+test_lecturer_cannot_create_modules (dashboard.tests.LecturerAndHodWorkflowTests.test_lecturer_cannot_create_modules) ... ok
+test_marks_constraints_draft_submit_return_forward (dashboard.tests.LecturerAndHodWorkflowTests.test_marks_constraints_draft_submit_return_forward) ... ok
+test_student_registers_once_and_only_for_eligible_modules (dashboard.tests.LecturerAndHodWorkflowTests.test_student_registers_once_and_only_for_eligible_modules) ... ok
+test_check_model_command_reports_paths_and_loads (dashboard.tests.ModelArtifactTests.test_check_model_command_reports_paths_and_loads) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_health_endpoint_reports_loaded_model (dashboard.tests.ModelArtifactTests.test_health_endpoint_reports_loaded_model) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_incompatible_model_version_is_refused (dashboard.tests.ModelArtifactTests.test_incompatible_model_version_is_refused) ... Promotion model unavailable: Incompatible model version 2.0.0; this application expects 1.x.
+ok
+test_missing_model_blocks_prediction_without_recording_one (dashboard.tests.ModelArtifactTests.test_missing_model_blocks_prediction_without_recording_one) ... Promotion model unavailable: Model file not found at /nonexistent/model.joblib. Check that this file exists, or fix MODEL_DIR in .env (run 'python manage.py check_model' to see where the app is looking).
+Promotion model unavailable: Model file not found at /nonexistent/model.joblib. Check that this file exists, or fix MODEL_DIR in .env (run 'python manage.py check_model' to see where the app is looking).
+ok
+test_missing_model_error_and_health_page_show_the_full_path (dashboard.tests.ModelArtifactTests.test_missing_model_error_and_health_page_show_the_full_path) ... Promotion model unavailable: Model file not found at /tmp/no_such_folder/promotion_pipeline.joblib. Check that this file exists, or fix MODEL_DIR in .env (run 'python manage.py check_model' to see where the app is looking).
+Promotion model unavailable: Model file not found at /tmp/no_such_folder/promotion_pipeline.joblib. Check that this file exists, or fix MODEL_DIR in .env (run 'python manage.py check_model' to see where the app is looking).
+Promotion model unavailable: Model file not found at /tmp/no_such_folder/promotion_pipeline.joblib. Check that this file exists, or fix MODEL_DIR in .env (run 'python manage.py check_model' to see where the app is looking).
+Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_model_is_validated_when_the_server_starts (dashboard.tests.ModelArtifactTests.test_model_is_validated_when_the_server_starts) ... ok
+test_non_finite_model_inputs_are_not_scored (dashboard.tests.ModelArtifactTests.test_non_finite_model_inputs_are_not_scored) ... ok
+test_relative_model_paths_are_read_from_the_project_folder (dashboard.tests.ModelArtifactTests.test_relative_model_paths_are_read_from_the_project_folder) ... ok
+test_tampered_model_is_never_loaded (dashboard.tests.ModelArtifactTests.test_tampered_model_is_never_loaded) ... Promotion model unavailable: Model file checksum does not match its metadata; refusing to load it.
+ok
+test_web_loaded_model_gives_finite_inputs_and_same_scores (dashboard.tests.ModelArtifactTests.test_web_loaded_model_gives_finite_inputs_and_same_scores)
+Brief 12: repeat the no-NaN/Inf check after loading the saved model in the web application. ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_confidence_bands_follow_settings (dashboard.tests.ModelExplanationTests.test_confidence_bands_follow_settings) ... ok
+test_model_health_explains_comparison_and_confusion_matrix (dashboard.tests.ModelExplanationTests.test_model_health_explains_comparison_and_confusion_matrix) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_prediction_page_shows_confidence_level (dashboard.tests.ModelExplanationTests.test_prediction_page_shows_confidence_level) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_rules_page_lists_rules_from_settings_and_training (dashboard.tests.ModelExplanationTests.test_rules_page_lists_rules_from_settings_and_training) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_eleven_registrations_are_not_scored (dashboard.tests.ModuleDeleteTests.test_eleven_registrations_are_not_scored) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_eleventh_compulsory_module_is_refused (dashboard.tests.ModuleDeleteTests.test_eleventh_compulsory_module_is_refused) ... ok
+test_hod_deletes_module_with_all_its_records_after_confirming (dashboard.tests.ModuleDeleteTests.test_hod_deletes_module_with_all_its_records_after_confirming) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_only_owning_hod_and_admin_can_delete (dashboard.tests.ModuleDeleteTests.test_only_owning_hod_and_admin_can_delete) ... ok
+test_pending_prediction_becomes_stale_when_its_module_is_deleted (dashboard.tests.ModuleDeleteTests.test_pending_prediction_becomes_stale_when_its_module_is_deleted) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_published_decision_blocks_hod_and_admin_delete_withdraws_it (dashboard.tests.ModuleDeleteTests.test_published_decision_blocks_hod_and_admin_delete_withdraws_it) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_student_cannot_register_beyond_ten_modules (dashboard.tests.ModuleDeleteTests.test_student_cannot_register_beyond_ten_modules) ... ok
+test_hod_sees_only_own_department_read_only (dashboard.tests.ModuleFormTests.test_hod_sees_only_own_department_read_only) ... ok
+test_batch_predicts_only_eligible_students_and_lists_the_rest (dashboard.tests.PredictionRuleTests.test_batch_predicts_only_eligible_students_and_lists_the_rest) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_changed_marks_make_prediction_stale_and_block_decisions (dashboard.tests.PredictionRuleTests.test_changed_marks_make_prediction_stale_and_block_decisions) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_not_scored_reasons_are_specific (dashboard.tests.PredictionRuleTests.test_not_scored_reasons_are_specific) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_prediction_versions_and_supersede (dashboard.tests.PredictionRuleTests.test_prediction_versions_and_supersede) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_registrar_confirms_and_admin_approves_from_the_batch_report (dashboard.tests.PredictionRuleTests.test_registrar_confirms_and_admin_approves_from_the_batch_report) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_stale_confirmed_prediction_cannot_be_published (dashboard.tests.PredictionRuleTests.test_stale_confirmed_prediction_cannot_be_published) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_year_record_change_marks_prediction_stale (dashboard.tests.PredictionRuleTests.test_year_record_change_marks_prediction_stale) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_anonymous_is_redirected_to_login (dashboard.tests.RoleIsolationTests.test_anonymous_is_redirected_to_login) ... ok
+test_csrf_is_enforced (dashboard.tests.RoleIsolationTests.test_csrf_is_enforced) ... ok
+test_each_role_sees_only_its_pages_and_others_get_403 (dashboard.tests.RoleIsolationTests.test_each_role_sees_only_its_pages_and_others_get_403) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_hod_and_lecturer_cannot_decide_predictions (dashboard.tests.RoleIsolationTests.test_hod_and_lecturer_cannot_decide_predictions) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_hod_cannot_edit_another_departments_module (dashboard.tests.RoleIsolationTests.test_hod_cannot_edit_another_departments_module) ... ok
+test_lecturer_cannot_open_another_lecturers_module (dashboard.tests.RoleIsolationTests.test_lecturer_cannot_open_another_lecturers_module) ... ok
+test_clear_demo_records_keeps_staff_departments_and_audit_log (dashboard.tests.SeedAndClearTests.test_clear_demo_records_keeps_staff_departments_and_audit_log) ... Loaded promotion model 1.0.0 (Random Forest)
+ok
+test_clear_demo_records_needs_confirmation_and_dry_run_deletes_nothing (dashboard.tests.SeedAndClearTests.test_clear_demo_records_needs_confirmation_and_dry_run_deletes_nothing) ... ok
+test_seed_file_creates_staff_only (dashboard.tests.SeedAndClearTests.test_seed_file_creates_staff_only) ... ok
+test_seed_users_refuses_student_entries (dashboard.tests.SeedAndClearTests.test_seed_users_refuses_student_entries) ... ok
+
+----------------------------------------------------------------------
+Ran 74 tests in 68.872s
+
+OK
+Destroying test database for alias 'default' ('test_student_promotion_deployment')...

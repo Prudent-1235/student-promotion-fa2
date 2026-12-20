@@ -1,0 +1,3 @@
+<div class="col-6 col-xl-3"><a class="text-decoration-none text-reset d-block h-100" href="{{ href|default:'#' }}"><div class="card stat-card h-100 tone-{{ tone|default:'primary'|cut:'text-' }}"><div class="d-flex align-items-start gap-3">
+  <div class="flex-grow-1 min-w-0"><div class="label">{{ label }}</div><div class="value {{ tone }}">{{ value }}</div>{% if sub %}<div class="sub">{{ sub }}</div>{% endif %}</div>
+  <div class="stat-icon"><i class="bi {{ icon }}"></i></div></div></div></a></div>

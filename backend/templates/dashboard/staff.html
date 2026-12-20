@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Dashboard{% endblock %}{% block heading %}{{ request.user.get_role_display }} dashboard · {{ year }}{% endblock %}
+{% block content %}
+{% if not health.ok %}<div class="alert alert-danger"><i class="bi bi-exclamation-octagon me-1"></i>The prediction model is unavailable: {{ health.error }} <a href="{% url 'predictions:model_health' %}">Model health</a></div>{% endif %}
+<div class="row g-3 mb-3">
+  {% url 'predictions:list' as plist %}
+  {% if request.user.role == "REGISTRAR" %}
+    {% include "dashboard/_stat.html" with label="Awaiting your confirmation" value=n_pending icon="bi-hourglass-split" href=plist|add:"?status=PENDING" tone="text-info" %}
+  {% else %}
+    {% include "dashboard/_stat.html" with label="Awaiting your approval" value=n_confirmed icon="bi-patch-check" href=plist|add:"?status=CONFIRMED" tone="text-primary" %}
+  {% endif %}
+  {% include "dashboard/_stat.html" with label="Published outcomes" value=n_published icon="bi-megaphone" href=plist|add:"?status=APPROVED" tone="text-success" %}
+  {% include "dashboard/_stat.html" with label="Not scored" value=n_not_scored icon="bi-exclamation-triangle" href=plist|add:"?status=NOT_SCORED" tone="text-danger" sub="need missing data fixed" %}
+  {% url 'academics:forwarded' as fwd %}
+  {% include "dashboard/_stat.html" with label="Modules forwarded" value=n_forwarded icon="bi-inboxes" href=fwd sub=sub_forwarded %}
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">Predictions by status</h2><div class="chart-box"><canvas id="cStatus" role="img" aria-label="Predictions by status"></canvas></div><div class="empty-state d-none" data-empty-for="cStatus"><i class="bi bi-bar-chart"></i>No predictions yet.</div></div></div>
+  <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">Recommendations made</h2><div class="chart-box"><canvas id="cLabels" role="img" aria-label="Recommendations"></canvas></div><div class="empty-state d-none" data-empty-for="cLabels"><i class="bi bi-pie-chart"></i>No recommendations yet.</div></div></div>
+  <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">Mark sheets by status</h2><div class="chart-box"><canvas id="cSheets" role="img" aria-label="Mark sheets"></canvas></div><div class="empty-state d-none" data-empty-for="cSheets"><i class="bi bi-bar-chart"></i>No mark sheets yet.</div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="h6">Published official outcomes</h2><div class="chart-box"><canvas id="cPublished" role="img" aria-label="Published outcomes"></canvas></div><div class="empty-state d-none" data-empty-for="cPublished"><i class="bi bi-megaphone"></i>Nothing published yet.</div></div></div>
+  {% if request.user.role == "ADMIN" %}
+  <div class="col-lg-6"><div class="card p-3 h-100"><div class="d-flex"><h2 class="h6">Recent activity</h2><a class="ms-auto small" href="{% url 'accounts:audit_log' %}">Audit log</a></div>
+    <ul class="list-unstyled small mb-0">{% for a in recent_audit %}<li class="py-1 border-bottom"><span class="text-muted">{{ a.created_at|date:"d M H:i" }}</span> · <code>{{ a.action }}</code> {{ a.summary }}</li>{% empty %}<li class="text-muted">No activity yet.</li>{% endfor %}</ul></div></div>
+  {% else %}
+  <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="h6">Quick actions</h2><div class="d-grid gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'academics:student_list' %}"><i class="bi bi-person-vcard me-1"></i>Student records and year inputs</a>
+    <a class="btn btn-outline-primary" href="{% url 'predictions:batch_new' %}"><i class="bi bi-collection-play me-1"></i>Run batch prediction</a>
+    <a class="btn btn-outline-primary" href="{{ plist }}?status=PENDING"><i class="bi bi-check2-square me-1"></i>Review recommendations</a></div></div></div>
+  {% endif %}
+</div>
+{{ charts|json_script:"charts" }}
+{% endblock %}
+{% block scripts %}<script>
+const c = JSON.parse(document.getElementById("charts").textContent);
+const pal = ["#6366f1", "#10b981", "#f59e0b", "#f43f5e", "#8b5cf6", "#14b8a6", "#94a3b8"];
+const lab = {Promoted: "#10b981", Repeat: "#f43f5e", Review: "#f59e0b"};
+function draw(id, d, type) {
+  const total = d.values.reduce((a, b) => a + b, 0);
+  if (!total) { document.getElementById(id).parentElement.classList.add("d-none"); document.querySelector('[data-empty-for="' + id + '"]').classList.remove("d-none"); return; }
+  new Chart(document.getElementById(id), {type, data: {labels: d.labels, datasets: [{label: "count", data: d.values,
+    backgroundColor: d.labels.map((l, i) => lab[l] || pal[i % pal.length])}]},
+    options: type === "bar" ? {plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}} : {}});
+}
+draw("cStatus", c.status, "bar"); draw("cLabels", c.labels, "doughnut"); draw("cSheets", c.sheets, "bar"); draw("cPublished", c.published, "doughnut");
+</script>{% endblock %}

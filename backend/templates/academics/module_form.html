@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Module{% endblock %}{% block heading %}{% if obj %}Edit {{ obj.code }}{% else %}New module{% endif %} · {{ request.user.department }}{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <form method="post" novalidate autocomplete="off">{% csrf_token %}{% include "includes/form_grid.html" %}
+    <button class="btn btn-primary" type="submit">Save module</button> <a class="btn btn-link" href="{% url 'academics:module_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Dashboard{% endblock %}{% block heading %}Welcome, {{ request.user.first_name|default:request.user.username }}{% endblock %}
+{% block content %}
+{% if not student %}<div class="alert alert-warning">No student record is linked to this account yet. Please contact the Registrar.</div>
+{% else %}
+<div class="row g-3 mb-3">
+  {% url 'academics:registration' as reg %}{% url 'academics:my_results' as res %}
+  {% include "dashboard/_stat.html" with label="Registered modules" value=n_registered icon="bi-pencil-square" href=reg sub=sub_registered %}
+  {% include "dashboard/_stat.html" with label="Compulsory modules" value=n_compulsory icon="bi-list-check" href=reg %}
+  <div class="col-12 col-xl-6"><a class="text-decoration-none text-reset" href="{{ res }}"><div class="card stat-card p-3 h-100 {% if not published %}holding{% endif %}">
+    <div class="small text-muted">Official outcome for {{ student.academic_year }}</div>
+    {% if published %}<div class="value">{{ published.final_outcome|badge:published.get_final_outcome_display }}</div><div class="small text-muted">Published {{ published.published_at|date:"j M Y" }}. Open My results for your marks.</div>
+    {% else %}<div class="fs-5 mt-1"><i class="bi bi-hourglass-split text-warning"></i> Not published yet</div><div class="small text-muted">Your marks and outcome appear after the Administrator publishes them.</div>{% endif %}
+  </div></a></div>
+</div>
+{% if n_registered < n_compulsory %}<div class="alert alert-info"><i class="bi bi-info-circle me-1"></i>You still have compulsory modules to register. <a href="{{ reg }}">Register now</a>.</div>{% endif %}
+{% endif %}
+{% endblock %}

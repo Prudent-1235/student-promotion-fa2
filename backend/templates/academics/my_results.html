@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load ui %}{% block title %}My results{% endblock %}{% block heading %}My results · {{ student.academic_year }}{% endblock %}
+{% block content %}
+{% if not pred %}
+<div class="card holding p-4 text-center">
+  <div class="display-6 text-warning mb-2"><i class="bi bi-hourglass-split"></i></div>
+  <h2 class="h5">Your results are not published yet</h2>
+  <p class="text-muted mb-0">Your marks are being reviewed by your lecturers, Head of Department, the Registrar and the Administrator. They will appear here once the Administrator publishes the official outcome.</p>
+</div>
+<div class="card p-3 mt-3"><h3 class="h6">Your registrations</h3>
+  {% if enrolled %}<ul class="list-inline mb-0">{% for e in enrolled %}<li class="list-inline-item badge text-bg-light border mb-1">{{ e.module.code }} ({{ e.module.title }})</li>{% endfor %}</ul>
+  {% else %}<p class="small text-muted mb-0">You have not registered for any module. <a href="{% url 'academics:registration' %}">Register now</a>.</p>{% endif %}</div>
+{% else %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card stat-card p-3"><div class="text-muted small">Official outcome</div><div class="value">{{ pred.final_outcome|badge:pred.get_final_outcome_display }}</div><div class="small text-muted">Published {{ pred.published_at|date:"j M Y" }}</div></div></div>
+  <div class="col-md-4"><div class="card stat-card p-3"><div class="text-muted small">Annual average</div><div class="value">{{ pred.input_snapshot.record.annual_avg }}</div><div class="small text-muted">S1 {{ pred.input_snapshot.record.semester_1_avg }} · S2 {{ pred.input_snapshot.record.semester_2_avg }}</div></div></div>
+  <div class="col-md-4"><div class="card stat-card p-3"><div class="text-muted small">Credits earned</div><div class="value">{{ pred.input_snapshot.record.earned_credits }} / {{ pred.input_snapshot.record.registered_credits }}</div><div class="small text-muted">{{ pred.input_snapshot.record.passed_modules }} modules passed</div></div></div>
+</div>
+<div class="card p-3"><h3 class="h6">Module marks</h3>
+  <div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Module</th><th>Semester</th><th>Credits</th><th>CAT</th><th>SA</th><th>Final</th><th>Result</th></tr></thead>
+  <tbody>{% for e in rows %}<tr><td>{{ e.module|modname }}</td><td>{{ e.module.semester }}</td><td>{{ e.module.credits }}</td>
+    <td>{{ e.result.cat }}</td><td>{{ e.result.sa }}</td><td class="fw-semibold">{{ e.result.final }}</td>
+    <td>{% if e.result.final >= pass_mark %}<span class="text-success">Pass</span>{% else %}<span class="text-danger">Fail</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,168 @@
+erDiagram
+    accounts_user {
+        BigAuto id PK
+        Char username
+        Boolean is_active
+        Char role
+        ForeignKey department_id FK
+        Boolean must_change_password
+    }
+    academics_department ||--o{ accounts_user : "department_id"
+    accounts_auditlog {
+        BigAuto id PK
+        DateTime created_at
+        ForeignKey actor_id FK
+        Char actor_role
+        Char action
+        Char object_type
+        Char object_id
+        Char summary
+        JSON details
+        GenericIPAddress ip_address
+    }
+    accounts_user ||--o{ accounts_auditlog : "actor_id"
+    academics_department {
+        BigAuto id PK
+        Char code
+        Char name
+    }
+    academics_programme {
+        BigAuto id PK
+        Char code
+        Char name
+        ForeignKey department_id FK
+    }
+    academics_department ||--o{ academics_programme : "department_id"
+    academics_module {
+        BigAuto id PK
+        Char code
+        Char title
+        PositiveSmallInteger credits
+        PositiveSmallInteger level
+        Char academic_year
+        PositiveSmallInteger semester
+        ForeignKey department_id FK
+        ForeignKey programme_id FK
+        ForeignKey lecturer_id FK
+        Boolean is_compulsory
+        Boolean is_core
+        ForeignKey created_by_id FK
+        DateTime created_at
+    }
+    academics_department ||--o{ academics_module : "department_id"
+    academics_programme ||--o{ academics_module : "programme_id"
+    accounts_user ||--o{ academics_module : "lecturer_id"
+    accounts_user ||--o{ academics_module : "created_by_id"
+    academics_student {
+        BigAuto id PK
+        OneToOne user_id FK
+        Char reg_number
+        ForeignKey programme_id FK
+        PositiveSmallInteger level
+        Char academic_year
+        Boolean is_synthetic
+        ForeignKey created_by_id FK
+        DateTime created_at
+    }
+    accounts_user ||--|| academics_student : "user_id"
+    academics_programme ||--o{ academics_student : "programme_id"
+    accounts_user ||--o{ academics_student : "created_by_id"
+    academics_enrollment {
+        BigAuto id PK
+        ForeignKey student_id FK
+        ForeignKey module_id FK
+        DateTime registered_at
+    }
+    academics_student ||--o{ academics_enrollment : "student_id"
+    academics_module ||--o{ academics_enrollment : "module_id"
+    academics_marksheet {
+        BigAuto id PK
+        OneToOne module_id FK
+        Char status
+        PositiveInteger revision
+        ForeignKey submitted_by_id FK
+        DateTime submitted_at
+        ForeignKey reviewed_by_id FK
+        DateTime reviewed_at
+        Text return_reason
+        DateTime forwarded_at
+    }
+    academics_module ||--|| academics_marksheet : "module_id"
+    accounts_user ||--o{ academics_marksheet : "submitted_by_id"
+    accounts_user ||--o{ academics_marksheet : "reviewed_by_id"
+    academics_moduleresult {
+        BigAuto id PK
+        OneToOne enrollment_id FK
+        Decimal cat
+        Decimal sa
+        Decimal final
+        ForeignKey updated_by_id FK
+        DateTime updated_at
+    }
+    academics_enrollment ||--|| academics_moduleresult : "enrollment_id"
+    accounts_user ||--o{ academics_moduleresult : "updated_by_id"
+    academics_yearrecord {
+        BigAuto id PK
+        ForeignKey student_id FK
+        Char academic_year
+        Decimal attendance
+        PositiveSmallInteger previous_repeats
+        PositiveSmallInteger reassessment_modules
+        Char evidence_note
+        ForeignKey updated_by_id FK
+        DateTime updated_at
+    }
+    academics_student ||--o{ academics_yearrecord : "student_id"
+    accounts_user ||--o{ academics_yearrecord : "updated_by_id"
+    predictions_predictionbatch {
+        BigAuto id PK
+        ForeignKey created_by_id FK
+        DateTime created_at
+        Char scope
+        PositiveInteger total
+        PositiveInteger scored
+        PositiveInteger not_scored
+        JSON skipped
+    }
+    accounts_user ||--o{ predictions_predictionbatch : "created_by_id"
+    predictions_prediction {
+        BigAuto id PK
+        ForeignKey student_id FK
+        Char academic_year
+        PositiveInteger version
+        ForeignKey batch_id FK
+        Char status
+        Text reason
+        JSON input_snapshot
+        Char input_hash
+        Char model_version
+        Char model_sha256
+        Char predicted_label
+        JSON scores
+        Float top_score
+        Char review_action
+        JSON drift_warnings
+        Char final_outcome
+        ForeignKey requested_by_id FK
+        DateTime created_at
+        ForeignKey confirmed_by_id FK
+        DateTime confirmed_at
+        ForeignKey published_by_id FK
+        DateTime published_at
+    }
+    academics_student ||--o{ predictions_prediction : "student_id"
+    predictions_predictionbatch ||--o{ predictions_prediction : "batch_id"
+    accounts_user ||--o{ predictions_prediction : "requested_by_id"
+    accounts_user ||--o{ predictions_prediction : "confirmed_by_id"
+    accounts_user ||--o{ predictions_prediction : "published_by_id"
+    predictions_predictiondecision {
+        BigAuto id PK
+        ForeignKey prediction_id FK
+        ForeignKey actor_id FK
+        Char action
+        Text note
+        Char final_outcome
+        DateTime created_at
+    }
+    predictions_prediction ||--o{ predictions_predictiondecision : "prediction_id"
+    accounts_user ||--o{ predictions_predictiondecision : "actor_id"

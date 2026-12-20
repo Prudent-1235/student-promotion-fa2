@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Predictions{% endblock %}{% block heading %}Promotion predictions{% endblock %}
+{% block content %}
+{% with cur=filter_fields.0.current %}
+<div class="status-bar card mb-3">
+  <nav class="status-tabs" aria-label="Prediction status">
+    <a class="status-tab {% if cur == 'PENDING' %}active{% endif %}" href="?status=PENDING"><i class="bi bi-hourglass-split"></i>Awaiting Registrar<span class="count tone-info">{{ counts.PENDING|default:0 }}</span></a>
+    <a class="status-tab {% if cur == 'CONFIRMED' %}active{% endif %}" href="?status=CONFIRMED"><i class="bi bi-person-check"></i>Awaiting Administrator<span class="count tone-primary">{{ counts.CONFIRMED|default:0 }}</span></a>
+    <a class="status-tab {% if cur == 'APPROVED' %}active{% endif %}" href="?status=APPROVED"><i class="bi bi-patch-check"></i>Published<span class="count tone-success">{{ counts.APPROVED|default:0 }}</span></a>
+    <a class="status-tab {% if cur == 'NOT_SCORED' %}active{% endif %}" href="?status=NOT_SCORED"><i class="bi bi-slash-circle"></i>Not scored<span class="count tone-danger">{{ counts.NOT_SCORED|default:0 }}</span></a>
+    <a class="status-tab {% if cur == 'STALE' %}active{% endif %}" href="?status=STALE"><i class="bi bi-clock-history"></i>Stale<span class="count tone-warning">{{ counts.STALE|default:0 }}</span></a>
+    <a class="status-tab {% if not cur %}active{% endif %}" href="?status="><i class="bi bi-list-ul"></i>All</a>
+  </nav>
+  <a class="btn btn-primary btn-sm status-action" href="{% url 'predictions:batch_new' %}"><i class="bi bi-collection-play me-1"></i>Run predictions</a>
+</div>
+{% endwith %}
+<div class="card p-3">
+  {% include "includes/table_toolbar.html" with placeholder="Search registration number or name" %}
+  {% if t.page.object_list %}
+  <div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr>{% sort_th "student" "Student" %}<th>Programme</th><th>Version</th>{% sort_th "created" "Run" %}{% sort_th "status" "Status" %}{% sort_th "label" "Recommendation" %}{% sort_th "score" "Confidence" %}<th>Note</th><th></th></tr></thead>
+    <tbody>{% for p in t.page %}<tr>
+      <td><span class="fw-semibold">{{ p.student.reg_number }}</span><div class="small text-muted">{{ p.student.user.get_full_name }}</div></td>
+      <td class="small">{{ p.student.programme }} L{{ p.student.level }}</td><td>v{{ p.version }}</td><td class="small">{{ p.created_at|date:"Y-m-d H:i" }}</td>
+      <td>{{ p.status|badge:p.get_status_display }}</td><td>{% if p.predicted_label %}{{ p.predicted_label|badge }}{% else %}—{% endif %}</td>
+      <td>{{ p.top_score|confidence }}</td><td class="small text-muted" style="max-width:280px">{{ p.reason|truncatechars:110 }}</td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'predictions:detail' p.pk %}">Open</a></td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% include "includes/pagination.html" %}
+  {% else %}{% include "includes/empty.html" with icon="bi-cpu" text="No predictions in this view." %}{% endif %}
+</div>
+{% endblock %}

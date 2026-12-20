@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Dashboard{% endblock %}{% block heading %}Head of Department · {{ request.user.department }}{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  {% url 'academics:module_list' as ml %}{% url 'academics:review_list' as rl %}
+  {% include "dashboard/_stat.html" with label="Modules" value=n_modules icon="bi-journal-bookmark" href=ml %}
+  {% include "dashboard/_stat.html" with label="Waiting for your review" value=n_waiting icon="bi-hourglass-split" href=rl|add:"?status=SUBMITTED" tone="text-info" %}
+  {% include "dashboard/_stat.html" with label="Without a lecturer" value=n_unassigned icon="bi-person-x" href=ml tone="text-warning" %}
+  {% include "dashboard/_stat.html" with label="Students" value=n_students icon="bi-people" sub=sub_students %}
+</div>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card p-3 h-100"><h2 class="h6">Mark sheets by status</h2><div class="chart-box"><canvas id="cSheets" role="img" aria-label="Mark sheets"></canvas></div></div></div>
+  <div class="col-lg-7"><div class="card p-3 h-100"><h2 class="h6">Waiting for review</h2>
+    {% if waiting %}<ul class="list-group list-group-flush">{% for s in waiting %}<li class="list-group-item d-flex align-items-center"><div>{{ s.module|modname }}<div class="small text-muted">{{ s.module.lecturer }} · submitted {{ s.submitted_at|date:"d M H:i" }}</div></div>
+      <a class="btn btn-sm btn-primary ms-auto" href="{% url 'academics:review_detail' s.module.pk %}">Review</a></li>{% endfor %}</ul>
+    {% else %}{% include "includes/empty.html" with icon="bi-check2-all" text="Nothing is waiting for you." %}{% endif %}</div></div>
+</div>
+{{ charts|json_script:"charts" }}
+{% endblock %}
+{% block scripts %}<script>
+const c = JSON.parse(document.getElementById("charts").textContent).sheets;
+new Chart(document.getElementById("cSheets"), {type: "doughnut", data: {labels: c.labels, datasets: [{data: c.values, backgroundColor: ["#94a3b8", "#38bdf8", "#fbbf24", "#10b981"]}]}});
+</script>{% endblock %}

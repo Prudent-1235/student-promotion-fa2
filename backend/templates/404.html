@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Not found{% endblock %}{% block heading %}Not found{% endblock %}
+{% block content %}<div class="card p-5 text-center mx-auto" style="max-width:560px">
+<div class="mx-auto mb-3 d-grid" style="width:72px;height:72px;place-items:center;border-radius:20px;background:var(--brand-50);color:var(--brand);font-size:2rem"><i class="bi bi-compass"></i></div>
+<div class="small fw-semibold text-primary mb-1">Error 404</div>
+<h1 class="h4">We couldn't find that page</h1><p class="text-muted mb-4">The link may be old, or the record may not exist.</p>
+<div><a class="btn btn-primary" href="{% url 'dashboard:home' %}"><i class="bi bi-house me-1"></i>Back to my dashboard</a></div></div>{% endblock %}

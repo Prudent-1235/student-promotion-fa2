@@ -1,0 +1,29 @@
+# Student Automatic Promotion: ML and deployment
+# Tested on Python 3.11 with MariaDB 10.11 (XAMPP ships MariaDB 10.4, which Django 4.2 supports).
+# Every pin below has a prebuilt Windows wheel for Python 3.11 (checked for win_amd64 / cp311).
+# JupyterLab is deliberately not listed. Install it separately if you want it,
+# or open the notebook in VS Code with the Jupyter extension and the ipykernel below.
+
+# Web application (operational database: MariaDB 10.4+ or MySQL 8+)
+Django==4.2.7
+mysqlclient==2.3.2
+python-dotenv==1.2.4
+
+# Machine learning pipeline (shared by the notebook and the web application)
+scikit-learn==1.9.1
+scipy==1.17.1
+pandas==3.1.2
+numpy==2.4.6
+joblib==1.6.0
+
+# Notebook access to the training database and charts
+SQLAlchemy==2.1.10
+PyMySQL==1.2.4
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Running the notebook in VS Code or headless (no JupyterLab)
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.11.0
+jupytext==1.19.8

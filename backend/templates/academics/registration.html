@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Registration{% endblock %}{% block heading %}Module registration · {{ student.academic_year }}{% endblock %}
+{% block content %}
+<div class="card p-3 mb-3 small d-flex flex-row flex-wrap gap-4">
+  <div><div class="text-muted">Registration number</div>{{ student.reg_number }}</div><div><div class="text-muted">Programme</div>{{ student.programme }}</div>
+  <div><div class="text-muted">Level</div>{{ student.level }}</div><div><div class="text-muted">Registered</div>{{ registered|length }} of {{ modules|length }} modules</div>
+</div>
+<div class="card p-3">
+  <p class="small text-muted">Register once for each module of your programme. Compulsory modules must all be registered before your promotion can be assessed.</p>
+  {% if modules %}
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Module</th><th>Semester</th><th>Credits</th><th>Type</th><th>Lecturer</th><th></th></tr></thead>
+    <tbody>{% for m in modules %}<tr>
+      <td>{{ m|modname }}</td><td>{{ m.semester }}</td><td>{{ m.credits }}</td>
+      <td>{% if m.is_compulsory %}<span class="badge text-bg-primary">Compulsory</span>{% else %}<span class="badge text-bg-light border">Elective</span>{% endif %}{% if m.is_core %} <span class="badge text-bg-light border">core</span>{% endif %}</td>
+      <td>{{ m.lecturer|default:"—" }}</td>
+      <td class="text-end">{% if m.id in registered %}<span class="text-success"><i class="bi bi-check-circle-fill"></i> Registered</span>
+        {% elif m.marksheet.status == "SUBMITTED" or m.marksheet.status == "FORWARDED" %}<span class="text-muted small">Closed</span>
+        {% else %}<form method="post">{% csrf_token %}<input type="hidden" name="module" value="{{ m.id }}">
+          <button class="btn btn-sm btn-primary" data-confirm="Register for {{ m.code }} ({{ m.title }})? You can only register once." data-confirm-label="Register">Register</button></form>{% endif %}</td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% else %}{% include "includes/empty.html" with icon="bi-journal-x" text="No modules are open for your programme and level yet." %}{% endif %}
+</div>
+{% endblock %}

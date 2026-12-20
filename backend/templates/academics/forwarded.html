@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Forwarded marks{% endblock %}{% block heading %}Forwarded marks{% endblock %}
+{% block content %}
+<div class="card p-3">
+  <p class="small text-muted">Marks the Heads of Department have forwarded. These are the only marks used for predictions.</p>
+  {% include "includes/table_toolbar.html" with placeholder="Search student or module" %}
+  {% if t.page.object_list %}
+  <div class="table-responsive"><table class="table table-sm table-hover align-middle">
+    <thead><tr>{% sort_th "student" "Student" %}<th>Name</th>{% sort_th "module" "Module" %}<th>CAT</th><th>SA</th>{% sort_th "final" "Final" %}<th>Result</th></tr></thead>
+    <tbody>{% for r in t.page %}<tr><td>{{ r.enrollment.student.reg_number }}</td><td>{{ r.enrollment.student.user.get_full_name }}</td><td>{{ r.enrollment.module|modname }}</td>
+      <td>{{ r.cat|default:"—" }}</td><td>{{ r.sa|default:"—" }}</td><td class="fw-semibold">{{ r.final|default:"—" }}</td>
+      <td>{% if r.final is None %}<span class="badge text-bg-danger">Missing</span>{% elif r.final >= pass_mark %}<span class="text-success">Pass</span>{% else %}<span class="text-danger">Fail</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  {% include "includes/pagination.html" %}
+  {% else %}{% include "includes/empty.html" with icon="bi-inboxes" text="No forwarded marks yet." %}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Review {{ module.code }}{% endblock %}{% block heading %}Review · {{ module.code }} ({{ module.title }}){% endblock %}
+{% block content %}
+<div class="card p-3 mb-3"><div class="d-flex flex-wrap gap-4 small">
+  <div><div class="text-muted">Lecturer</div>{{ module.lecturer }}</div><div><div class="text-muted">Programme</div>{{ module.programme }} · Level {{ module.level }}</div>
+  <div><div class="text-muted">Year / semester</div>{{ module.academic_year }} · S{{ module.semester }}</div><div><div class="text-muted">Credits</div>{{ module.credits }}</div>
+  <div><div class="text-muted">Status</div>{{ sheet.status|badge:sheet.get_status_display }}</div><div><div class="text-muted">Revision</div>{{ sheet.revision }}</div>
+</div>{% if sheet.return_reason %}<div class="alert alert-warning small mt-2 mb-0">Last return reason: {{ sheet.return_reason }}</div>{% endif %}</div>
+<div class="card p-3">{% include "academics/marks_table.html" %}
+{% if sheet.status == "SUBMITTED" %}
+  <div class="d-flex gap-2 mt-2">
+    <form method="post">{% csrf_token %}<button class="btn btn-success" name="action" value="forward" data-confirm="Forward {{ module.code }} marks to the Registrar and the Administrator? They become final input for predictions." data-confirm-label="Forward"><i class="bi bi-send-check me-1"></i>Forward to Registrar and Administrator</button></form>
+    <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#returnModal"><i class="bi bi-arrow-return-left me-1"></i>Return to lecturer</button>
+  </div>
+  <div class="modal fade" id="returnModal" tabindex="-1" aria-labelledby="returnTitle"><div class="modal-dialog"><form class="modal-content" method="post">{% csrf_token %}
+    <div class="modal-header"><h2 class="modal-title h5" id="returnTitle">Return {{ module.code }} marks</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body"><label class="form-label" for="reason">Reason (the lecturer will see this) <span class="text-danger">*</span></label>
+      <textarea class="form-control" id="reason" name="reason" rows="3" required minlength="5"></textarea></div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-warning" name="action" value="return">Return marks</button></div>
+  </form></div></div>
+{% else %}<p class="text-muted small mb-0">These marks are {{ sheet.get_status_display|lower }}; there is nothing to review.</p>{% endif %}
+</div>
+{% endblock %}

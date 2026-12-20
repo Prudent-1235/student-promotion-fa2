@@ -1,0 +1,6 @@
+{% if summary %}<div class="d-flex flex-wrap align-items-center gap-2 small mb-2">
+  <span class="badge rounded-pill text-bg-primary"><i class="bi bi-people me-1"></i>{{ summary.students }} student{{ summary.students|pluralize }}</span>
+  <span class="badge rounded-pill text-bg-light border">{{ summary.registrations }} module registration{{ summary.registrations|pluralize }}</span>
+  <span class="badge rounded-pill text-bg-light border">{{ summary.modules }} module{{ summary.modules|pluralize }}</span>
+  <span class="text-muted">Each student is counted once. The Students column shows how many are registered in that one module.</span>
+</div>{% endif %}

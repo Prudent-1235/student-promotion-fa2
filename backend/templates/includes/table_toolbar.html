@@ -1,0 +1,16 @@
+<form method="get" class="row g-2 align-items-center mb-3" role="search">
+  <div class="col-md-4"><div class="input-group input-group-sm">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input type="search" name="q" value="{{ t.q }}" class="form-control" placeholder="{{ placeholder|default:'Search' }}" aria-label="Search">
+  </div></div>
+  {% for f in filter_fields %}
+  <div class="col-auto"><select name="{{ f.name }}" class="form-select form-select-sm" aria-label="{{ f.label }}" onchange="this.form.submit()">
+    <option value="">{{ f.label }}: all</option>
+    {% for value, label in f.options %}<option value="{{ value }}" {% if f.current == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select></div>
+  {% endfor %}
+  {% if t.sort %}<input type="hidden" name="sort" value="{{ t.sort }}">{% endif %}
+  <div class="col-auto"><button class="btn btn-sm btn-outline-primary">Apply</button>
+    {% if t.q or t.filters %}<a class="btn btn-sm btn-link" href="{{ request.path }}">Clear</a>{% endif %}</div>
+  <div class="col-auto ms-auto small text-muted">{{ t.total }} record{{ t.total|pluralize }}</div>
+</form>

@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Prediction {{ pred.student.reg_number }}{% endblock %}{% block heading %}Prediction · {{ pred.student.reg_number }} {{ pred.student.user.get_full_name }} · v{{ pred.version }}{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card stat-card p-3"><div class="small text-muted">Status</div><div class="fs-5 mt-1">{{ pred.status|badge:pred.get_status_display }}</div></div></div>
+  <div class="col-md-3"><div class="card stat-card p-3"><div class="small text-muted">Recommendation</div><div class="fs-5 mt-1">{% if pred.predicted_label %}{{ pred.predicted_label|badge }} <span class="small">{{ pred.top_score|confidence_label }} confidence</span>{% else %}—{% endif %}</div></div></div>
+  <div class="col-md-3"><div class="card stat-card p-3"><div class="small text-muted">Final outcome</div><div class="fs-5 mt-1">{% if pred.final_outcome %}{{ pred.final_outcome|badge }}{% else %}not confirmed{% endif %}</div></div></div>
+  <div class="col-md-3"><div class="card stat-card p-3"><div class="small text-muted">Model</div><div class="mt-1">v{{ pred.model_version|default:"—" }}</div><div class="small text-muted text-truncate" title="{{ pred.input_hash }}">inputs {{ pred.input_hash|slice:":12" }}…</div></div></div>
+</div>
+{% if pred.reason %}<div class="alert {% if pred.status == 'NOT_SCORED' %}alert-danger{% else %}alert-warning{% endif %}"><strong>{% if pred.status == 'NOT_SCORED' %}NOT_SCORED:{% else %}Note:{% endif %}</strong> {{ pred.reason }}</div>{% endif %}
+{% if pred.drift_warnings %}<div class="alert alert-warning small"><strong>Unusual inputs compared with training data.</strong> The prediction still ran; these values were rare or absent in training, so check the recommendation against the official records with extra care.<ul class="mb-0">{% for w in pred.drift_warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card p-3 mb-3"><h2 class="h6">Inputs used (snapshot)</h2>
+      <div class="row small g-2">{% for k, v in record.items %}<div class="col-6 col-md-4"><span class="text-muted">{{ k|field_label }}</span>: <strong>{{ v|default_if_none:"missing" }}</strong></div>{% endfor %}</div>
+      <hr><table class="table table-sm small mb-0"><thead><tr><th>Module</th><th>Sem.</th><th>Credits</th><th>CAT</th><th>SA</th><th>Final</th><th>Marks</th></tr></thead>
+      <tbody>{% for m in details.modules %}<tr><td><span class="mod-name" title="{{ m.module }}{% if m.title %} ({{ m.title }}){% endif %}"><span class="mod-code">{{ m.module }}</span>{% if m.title %} <span class="mod-title">({{ m.title }})</span>{% endif %}</span>{% if m.core %} <span class="badge text-bg-light border">core</span>{% endif %}</td><td>{{ m.semester }}</td><td>{{ m.credits }}</td><td>{{ m.cat|default_if_none:"—" }}</td><td>{{ m.sa|default_if_none:"—" }}</td><td>{{ m.final|default_if_none:"—" }}</td><td>{{ m.sheet_status|badge }}</td></tr>{% endfor %}</tbody></table>
+    </div>
+    <div class="card p-3"><h2 class="h6">Decisions</h2>
+      {% if decisions %}<ul class="list-unstyled small mb-0">{% for d in decisions %}<li class="mb-2"><i class="bi bi-dot"></i><strong>{{ d.get_action_display }}</strong> by {{ d.actor|default:"system" }} on {{ d.created_at|date:"Y-m-d H:i" }}{% if d.final_outcome %} · outcome {{ d.final_outcome|badge }}{% endif %}<div class="ms-3 text-muted">{{ d.note }}</div></li>{% endfor %}</ul>
+      {% else %}<p class="small text-muted mb-0">No decisions yet.</p>{% endif %}</div>
+  </div>
+  <div class="col-lg-5">
+    {% if pred.scores %}<div class="card p-3 mb-3 conf-card"><h2 class="h6">Prediction confidence</h2>
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <div class="conf-big text-{{ pred.top_score|confidence_tone }}">{{ pred.top_score|pct }}</div>
+        <div><span class="badge text-bg-{{ pred.top_score|confidence_tone }} fs-6">{{ pred.top_score|confidence_label }} confidence</span>
+          <div class="small text-muted mt-1">for {{ pred.predicted_label }}{% if lead is not None %}, {{ lead }} points ahead of {{ runner_up }}{% endif %}</div></div></div>
+      <div class="conf-scale mb-1" aria-hidden="true"><span class="seg low" style="width:{{ low_pct }}%"></span><span class="seg mid" style="width:{{ mid_width }}%"></span><span class="seg high"></span>
+        <span class="marker" style="left:{{ pred.top_score|pct }}"></span></div>
+      <div class="d-flex justify-content-between small text-muted mb-3"><span>Low: under {{ low_pct }}%</span><span>Medium: {{ low_pct }}–{{ high_last }}%</span><span>High: {{ high_pct }}% or more</span></div>
+      <table class="table table-sm small mb-2"><thead><tr><th>Outcome</th><th style="width:55%">Score</th><th class="text-end">%</th></tr></thead>
+        <tbody>{% for r in score_rows %}<tr {% if r.top %}class="fw-semibold"{% endif %}><td>{{ r.label|badge }}</td>
+          <td><div class="score-bar"><span class="fill-{{ r.label|lower }}" style="width:{{ r.pct }}%"></span></div></td><td class="text-end">{{ r.pct }}%</td></tr>{% endfor %}</tbody></table>
+      <p class="small mb-1"><strong>What it means:</strong> {{ pred.review_action }}</p>
+      <p class="small text-muted mb-0">The three scores add up to 100%. They show how strongly the model leans to each outcome, not a guaranteed chance, so the Registrar always checks the official records.</p></div>{% endif %}
+    {% if request.user.role == "REGISTRAR" and pred.status == "PENDING" %}
+    <div class="card p-3 mb-3"><h2 class="h6">Registrar decision</h2>
+      <form method="post" novalidate>{% csrf_token %}
+        <label class="form-label small" for="final_outcome">Final outcome</label>
+        <select class="form-select mb-2" name="final_outcome" id="final_outcome">
+          <option value="PROMOTED" {% if pred.predicted_label == "PROMOTED" %}selected{% endif %}>Promoted</option>
+          <option value="REPEAT" {% if pred.predicted_label == "REPEAT" %}selected{% endif %}>Repeat</option>
+          <option value="REVIEW" {% if pred.predicted_label == "REVIEW" %}selected{% endif %}>Review</option></select>
+        <label class="form-label small" for="note">Evidence (required)</label>
+        <textarea class="form-control mb-2" id="note" name="note" rows="3" required placeholder="e.g. Checked forwarded marks and attendance register against regulation 4.2"></textarea>
+        <div class="d-flex gap-2"><button class="btn btn-success" name="action" value="confirm" data-confirm="Confirm this outcome and send it to the Administrator?">Confirm</button>
+          <button class="btn btn-outline-warning" name="action" value="return" data-confirm="Return this prediction? It will need a new run.">Return</button></div>
+      </form></div>
+    {% elif request.user.role == "ADMIN" and pred.status == "CONFIRMED" %}
+    <div class="card p-3 mb-3"><h2 class="h6">Administrator approval</h2>
+      <p class="small">The Registrar confirmed <strong>{{ pred.final_outcome }}</strong>. Approving publishes it to the student.</p>
+      <form method="post" novalidate>{% csrf_token %}
+        <label class="form-label small" for="note">Justification (required)</label>
+        <textarea class="form-control mb-2" id="note" name="note" rows="3" required></textarea>
+        <div class="d-flex gap-2"><button class="btn btn-success" name="action" value="approve" data-confirm="Approve and publish {{ pred.final_outcome }} to {{ pred.student.reg_number }}?" data-confirm-label="Approve and publish">Approve and publish</button>
+          <button class="btn btn-outline-warning" name="action" value="admin_return" data-confirm="Return this outcome to the Registrar?">Return to Registrar</button></div>
+      </form></div>
+    {% endif %}
+    <div class="card p-3"><h2 class="h6">Versions for {{ pred.academic_year }}</h2>
+      <table class="table table-sm small mb-0">{% for h in history %}<tr {% if h.pk == pred.pk %}class="table-active"{% endif %}><td><a href="{% url 'predictions:detail' h.pk %}">v{{ h.version }}</a></td><td>{{ h.created_at|date:"Y-m-d H:i" }}</td><td>{{ h.status|badge:h.get_status_display }}</td></tr>{% endfor %}</table>
+      {% if request.user.role == "REGISTRAR" or request.user.role == "ADMIN" %}<form method="post" action="{% url 'predictions:run' pred.student.pk %}" class="mt-2">{% csrf_token %}<button class="btn btn-sm btn-outline-primary" data-loading-text="Scoring…"><i class="bi bi-arrow-repeat me-1"></i>Run a new prediction</button></form>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

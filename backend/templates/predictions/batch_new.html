@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Run predictions{% endblock %}{% block heading %}Run predictions{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card p-4"><h2 class="h6">Batch prediction</h2>
+    <p class="small text-muted">Only students who meet every condition get a prediction: all compulsory modules registered, 10 modules with marks forwarded by the HoD, and a saved year record. The report lists everyone else with what is missing.</p>
+    <form method="post">{% csrf_token %}
+      <div class="mb-2"><label class="form-label" for="ay">Academic year</label><input class="form-control" id="ay" name="academic_year" value="{{ year }}" pattern="[0-9]{4}/[0-9]{4}" required></div>
+      <div class="mb-2"><label class="form-label" for="prog">Programme</label><select class="form-select" id="prog" name="programme"><option value="">All programmes</option>{% for p in programmes %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></div>
+      <div class="mb-3"><label class="form-label" for="lvl">Level</label><select class="form-select" id="lvl" name="level"><option value="">All levels</option><option>5</option><option>6</option><option>7</option></select></div>
+      <button class="btn btn-primary" data-loading-text="Scoring students…" data-confirm="Run predictions for every matching student who meets the conditions? Their earlier open recommendations will be superseded."><i class="bi bi-collection-play me-1"></i>Run batch</button>
+    </form></div></div>
+  <div class="col-lg-6"><div class="card p-4 mb-3"><h2 class="h6">Single student</h2>
+    <form method="post" id="singleForm" onsubmit="this.action='{% url "predictions:run" 0 %}'.replace('/0/','/'+document.getElementById('stu').value+'/')">{% csrf_token %}
+      <label class="form-label" for="stu">Student</label><select class="form-select mb-3" id="stu" required>{% for s in students %}<option value="{{ s.pk }}">{{ s.reg_number }} · {{ s.user.get_full_name }}</option>{% endfor %}</select>
+      <button class="btn btn-outline-primary" data-loading-text="Scoring…"><i class="bi bi-cpu me-1"></i>Run prediction</button></form></div>
+    <div class="card p-3"><h2 class="h6">Recent batches</h2>
+      {% if batches %}<table class="table table-sm small mb-0"><thead><tr><th>#</th><th>When</th><th>Scope</th><th>Predicted</th><th>Skipped</th><th></th></tr></thead>
+      <tbody>{% for b in batches %}<tr><td>{{ b.pk }}</td><td>{{ b.created_at|date:"Y-m-d H:i" }}</td><td>{{ b.scope }}</td><td>{{ b.scored }}</td><td>{{ b.not_scored }}</td><td><a href="{% url 'predictions:batch_detail' b.pk %}">Report</a></td></tr>{% endfor %}</tbody></table>
+      {% else %}{% include "includes/empty.html" with text="No batches yet." %}{% endif %}</div></div>
+</div>
+{% endblock %}

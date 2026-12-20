@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}New student{% endblock %}{% block heading %}New student record{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <div class="alert alert-info small d-flex gap-2 mb-3"><i class="bi bi-key"></i><div>Nothing to type for the sign-in: the <b>username is made from the last name</b> and the account starts with the starting password from <code>.env</code>. The student chooses their own password at first sign-in.</div></div>
+  <form method="post" novalidate autocomplete="off">{% csrf_token %}{% include "includes/form_grid.html" %}
+    <div class="small text-muted mb-3" data-username-preview hidden><i class="bi bi-person-badge me-1"></i>Username: <b data-username-value></b> <span>(a number is added if it is already taken)</span></div>
+    <button class="btn btn-primary" type="submit">Create student</button> <a class="btn btn-link" href="{% url 'academics:student_list' %}">Cancel</a></form>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<div class="table-responsive"><table class="table table-sm align-middle">
+  <thead><tr><th>Reg. number</th><th>Student</th><th>CAT /40</th><th>SA /60</th><th>Final /100</th><th>Result</th></tr></thead>
+  <tbody>{% for e in rows %}<tr>
+    <td>{{ e.student.reg_number }}</td><td>{{ e.student.user.get_full_name }}</td>
+    <td>{{ e.result.cat|default:"—" }}</td><td>{{ e.result.sa|default:"—" }}</td><td class="fw-semibold">{{ e.result.final|default:"—" }}</td>
+    <td>{% if e.result.final is None %}<span class="badge text-bg-danger">Missing mark</span>{% elif e.result.final >= pass_mark %}<span class="text-success">Pass</span>{% else %}<span class="text-danger">Fail</span>{% endif %}</td>
+  </tr>{% empty %}<tr><td colspan="6">{% include "includes/empty.html" with text="No students are registered." %}</td></tr>{% endfor %}</tbody>
+</table></div>

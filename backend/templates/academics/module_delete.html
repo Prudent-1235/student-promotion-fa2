@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Delete {{ module.code }}{% endblock %}{% block heading %}Delete module {{ module.code }}{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:760px">
+  <h2 class="h5">{{ module.code }} ({{ module.title }})</h2>
+  <p class="text-muted small mb-3">{{ module.programme }} · level {{ module.level }} · {{ module.academic_year }} · semester {{ module.semester }} · lecturer {{ module.lecturer|default:"none" }}</p>
+
+  <div class="alert alert-danger small"><strong>This cannot be undone.</strong> Deleting the module also deletes everything recorded on it:</div>
+  <ul class="small">
+    <li><strong>{{ impact.registrations }}</strong> student registration(s){% if impact.students %}: {% for s in impact.students %}{{ s.reg_number }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</li>
+    <li><strong>{{ impact.marks }}</strong> entered mark(s) and the mark sheet ({{ impact.sheet_status }})</li>
+    <li><strong>{{ impact.active_predictions }}</strong> prediction(s) waiting for review will be marked stale (they are kept, not deleted)</li>
+    {% if impact.published %}<li class="text-danger"><strong>{{ impact.published|length }}</strong> published decision(s) used this module:
+      {% for p in impact.published %}{{ p.student.reg_number }}{% if not forloop.last %}, {% endif %}{% endfor %}.
+      {% if is_admin %}Deleting withdraws them: students no longer see them, and new predictions must be run, confirmed and approved.
+      {% else %}Only the Administrator can delete this module.{% endif %}</li>{% endif %}
+  </ul>
+  <p class="small text-muted">The audit log keeps who deleted it, when, why, and the students and counts above.</p>
+
+  {% if impact.published and not is_admin %}
+    <a class="btn btn-outline-secondary" href="{% url back %}">Back</a>
+  {% else %}
+  <form method="post" novalidate>{% csrf_token %}
+    <div class="mb-3"><label class="form-label" for="reason">Reason (kept in the audit log)</label>
+      <textarea class="form-control" id="reason" name="reason" rows="2" required minlength="10" placeholder="For example: created twice by mistake"></textarea></div>
+    <div class="mb-3"><label class="form-label" for="confirm_code">Type <strong>{{ module.code }}</strong> to confirm</label>
+      <input class="form-control" id="confirm_code" name="confirm_code" autocomplete="off" required></div>
+    <button class="btn btn-danger" type="submit"><i class="bi bi-trash me-1"></i>Delete module and its records</button>
+    <a class="btn btn-link" href="{% url back %}">Cancel</a>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

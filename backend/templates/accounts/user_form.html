@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}User{% endblock %}{% block heading %}{% if creating %}New staff account{% else %}Edit {{ obj.username }}{% endif %}{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="{% if creating %}col-12{% else %}col-xl-8{% endif %}"><div class="card p-4">
+    {% if creating %}<div class="alert alert-info small d-flex gap-2 mb-3"><i class="bi bi-key"></i><div>Nothing to type for the sign-in: the <b>username is made from the last name</b> and the account starts with the starting password from <code>.env</code>, then chooses its own at first sign-in. Students are created by the Registrar with their student record, so Student is not in the role list.</div></div>
+    {% else %}<div class="d-flex flex-wrap gap-4 small mb-3"><div><div class="text-muted">Username</div><span class="fw-semibold">{{ obj.username }}</span></div><div><div class="text-muted">Status</div>{% if obj.is_active %}<span class="text-success">Active</span>{% else %}<span class="text-muted">Deactivated</span>{% endif %}</div><div><div class="text-muted">Last sign-in</div>{{ obj.last_login|default:"never" }}</div></div>{% endif %}
+    <form method="post" novalidate autocomplete="off">{% csrf_token %}{% include "includes/form_grid.html" %}
+      {% if creating %}<div class="small text-muted mb-3" data-username-preview hidden><i class="bi bi-person-badge me-1"></i>Username: <b data-username-value></b> <span>(a number is added if it is already taken)</span></div>{% endif %}
+      <button class="btn btn-primary" type="submit">Save</button> <a class="btn btn-link" href="{% url 'accounts:user_list' %}">Cancel</a></form>
+  </div></div>
+  {% if not creating %}
+  <div class="col-xl-4"><div class="card p-4 h-100">
+    <h2 class="h6">Reset password</h2>
+    <p class="small text-muted">Sets the starting password from <code>.env</code>. The user must choose a new password at their next sign-in.</p>
+    <form method="post" action="{% url 'accounts:user_reset_password' obj.pk %}" data-confirm="Reset the password for {{ obj.username }} to the starting password?">{% csrf_token %}
+      <button class="btn btn-outline-danger" type="submit"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset to starting password</button></form>
+  </div></div>
+  {% endif %}
+</div>
+{% endblock %}
